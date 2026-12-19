@@ -8,6 +8,9 @@ what the climate has been able to do from this date onwards.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -77,3 +80,111 @@ def driver_paths(
         else:
             raise KeyError(f"no scenario rule for feature '{name}'")
     return np.stack(columns, axis=-1)
+
+
+def withdrawal_offset(
+    consumption_change_mm3: np.ndarray | float,
+    transfer_change_mm3: np.ndarray | float,
+    capacity_m3: float,
+) -> np.ndarray:
+    """Daily storage change, in percentage points, caused by a demand scenario.
+
+    Both inputs are differences from the reference profile in million m³ per
+    day. Water that is not consumed stays in the reservoirs, and transferred
+    water replaces water that would have been drawn from them, so the effect on
+    storage is (transfer change - consumption change) / capacity.
+    """
+    net = np.asarray(transfer_change_mm3, dtype=float) - np.asarray(consumption_change_mm3, dtype=float)
+    return net * 1e6 / capacity_m3 * 100.0
+
+
+# --- live forecast: ECMWF ensemble, then extended range, then ESP ----------------
+
+FORECAST_VARIABLES = {
+    "precip_mm": "precipitation_sum",
+    "tmean_c": "temperature_2m_mean",
+    "et0_mm": "et0_fao_evapotranspiration",
+}
+ARCHIVE_VARIABLES = ("precip_mm", "tmean_c", "et0_mm")
+
+
+def known_weather(weather: pd.DataFrame, forecast_archive: pd.DataFrame, last_day: pd.Timestamp) -> tuple[pd.DataFrame, int]:
+    """Observed weather up to `last_day`, with the newest days filled in.
+
+    ERA5 arrives about five days late. The missing recent days are taken from
+    the archived one-day-ahead forecasts, the closest thing to an observation
+    that exists on the day. Returns the table and the number of days filled.
+    """
+    columns = list(features.WEATHER_INPUTS)
+    table = weather[columns].reindex(pd.date_range(weather.index[0], last_day))
+    lead1 = forecast_archive[forecast_archive["lead_days"] == 1]
+    filled = pd.Series(False, index=table.index)
+    for side in features.SIDES:
+        side_rows = lead1[lead1["side"] == side].set_index("date")
+        for variable in ARCHIVE_VARIABLES:
+            column = f"{variable}_{side}"
+            missing = table[column].isna()
+            table.loc[missing, column] = side_rows[variable].reindex(table.index[missing]).to_numpy()
+            filled |= missing
+    if table.iloc[-HISTORY_DAYS:].isna().any().any():
+        raise ValueError(f"weather still incomplete in the 90 days up to {last_day.date()}")
+    return table, int(filled.sum())
+
+
+def read_members(folder: Path, product: str) -> tuple[pd.DatetimeIndex, dict[str, np.ndarray]]:
+    """Members of one saved forecast product: arrays (members, complete days) per weather column."""
+    out, days = {}, None
+    for side in features.SIDES:
+        daily = pd.DataFrame(json.loads((folder / f"{product}_{side}.json").read_text())["daily"])
+        daily = daily.set_index(pd.to_datetime(daily.pop("time"))).dropna()
+        days = daily.index if days is None else days.intersection(daily.index)
+        for ours, theirs in FORECAST_VARIABLES.items():
+            out[f"{ours}_{side}"] = daily[[c for c in daily.columns if c.startswith(theirs)]]
+    return days, {column: frame.loc[days].to_numpy().T for column, frame in out.items()}
+
+
+def live_weather(
+    origin: pd.Timestamp,
+    known: pd.DataFrame,
+    esp_source: pd.DataFrame,
+    forecast_folder: Path,
+    rng: np.random.Generator,
+    n_paths: int,
+) -> tuple[dict[str, np.ndarray], pd.DataFrame]:
+    """Weather arrays (paths, 179) for a forecast made now, and which source fills which day.
+
+    Days up to the last known day come from `known`. After that each path
+    takes one ECMWF ensemble member as far as the ensemble reaches (about 15
+    days), then one extended-range (EC46) member (to about day 45), then the
+    weather of one past year (ESP). Member and year are drawn independently
+    for each path, so the weather is not continuous across the two joins.
+    """
+    future = pd.date_range(origin + pd.Timedelta(days=1), periods=HORIZON - 1)
+    ens_days, ensemble = read_members(forecast_folder, "ensemble")
+    ext_days, extended = read_members(forecast_folder, "ec46")
+    years = np.array(esp_years(origin, esp_source))
+    year_start = esp_source.index.get_indexer([_same_day_in(year, origin) for year in years])
+
+    source = np.where(future <= known.index[-1], "observed",
+             np.where(future.isin(ens_days), "ensemble",
+             np.where(future.isin(ext_days), "ec46", "esp")))
+    pick_ens = rng.integers(0, next(iter(ensemble.values())).shape[0], n_paths)
+    pick_ext = rng.integers(0, next(iter(extended.values())).shape[0], n_paths)
+    pick_year = rng.integers(0, len(years), n_paths)
+
+    out = {}
+    for column in features.WEATHER_INPUTS:
+        history = known[column].loc[origin - pd.Timedelta(days=HISTORY_DAYS - 1) : origin].to_numpy()
+        values = np.empty((n_paths, HORIZON - 1))
+        past = esp_source[column].to_numpy()
+        for k, (day, kind) in enumerate(zip(future, source)):
+            if kind == "observed":
+                values[:, k] = known.at[day, column]
+            elif kind == "ensemble":
+                values[:, k] = ensemble[column][pick_ens, ens_days.get_loc(day)]
+            elif kind == "ec46":
+                values[:, k] = extended[column][pick_ext, ext_days.get_loc(day)]
+            else:
+                values[:, k] = past[year_start[pick_year] + k + 1]
+        out[column] = np.hstack([np.broadcast_to(history, (n_paths, HISTORY_DAYS)), values])
+    return out, pd.DataFrame({"date": future, "weather_source": source})

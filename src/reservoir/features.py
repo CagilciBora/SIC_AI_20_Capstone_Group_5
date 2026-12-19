@@ -59,7 +59,11 @@ def _days_since(event: np.ndarray, cap: int) -> np.ndarray:
 
 
 def weather_feature_arrays(weather: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
-    """Rain, snow, evaporation, temperature and water-balance features per side.
+    """Rain, evaporation, temperature and water-balance features per side.
+
+    Snow is left out on purpose: it carried about 1% of the model's gain, the
+    roll-out was no worse without it, and the forecast products we archive do
+    not include it.
 
     `weather` maps the weather column names to arrays whose last axis is time,
     so one call handles a single series (days,) or many scenarios (paths, days).
@@ -70,7 +74,6 @@ def weather_feature_arrays(weather: dict[str, np.ndarray]) -> dict[str, np.ndarr
         rain = np.asarray(weather[f"precip_mm_{side}"], dtype=float)
         et0 = np.asarray(weather[f"et0_mm_{side}"], dtype=float)
         tmean = np.asarray(weather[f"tmean_c_{side}"], dtype=float)
-        snow = np.asarray(weather[f"snow_cm_{side}"], dtype=float)
         for n in RAIN_WINDOWS:
             out[f"rain_{n}d_{side}"] = _rolling(rain, n)
         out[f"wet_days_30d_{side}"] = _rolling((rain >= WET_DAY_MM).astype(float), 30)
@@ -78,7 +81,6 @@ def weather_feature_arrays(weather: dict[str, np.ndarray]) -> dict[str, np.ndarr
         since = _days_since(rain >= HEAVY_DAY_MM, DAYS_SINCE_CAP)
         since[..., : DAYS_SINCE_CAP - 1] = np.nan
         out[f"days_since_10mm_{side}"] = since
-        out[f"snow_7d_{side}"] = _rolling(snow, 7)
         for n in ET0_WINDOWS:
             out[f"et0_{n}d_{side}"] = _rolling(et0, n)
         out[f"tmean_{side}"] = tmean
@@ -89,7 +91,7 @@ def weather_feature_arrays(weather: dict[str, np.ndarray]) -> dict[str, np.ndarr
 
 
 WEATHER_INPUTS = tuple(
-    f"{name}_{side}" for side in SIDES for name in ("precip_mm", "et0_mm", "tmean_c", "snow_cm")
+    f"{name}_{side}" for side in SIDES for name in ("precip_mm", "et0_mm", "tmean_c")
 )
 
 

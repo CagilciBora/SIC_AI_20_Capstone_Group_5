@@ -53,17 +53,34 @@ def feature_sets(table: pd.DataFrame) -> dict[str, list[str]]:
     }
 
 
-def split(table: pd.DataFrame, columns: list[str]):
+def split(table: pd.DataFrame, columns: list[str], train_end=config.TRAIN_END, valid_end=config.VALID_END):
     """Training and validation rows with an observed target and known weather."""
     usable = table[table[features.TARGET_OK] & table["rain_90d_european"].notna()]
-    train = usable[: str(config.TRAIN_END)]
-    valid = usable[str(config.TRAIN_END + pd.Timedelta(days=1)) : str(config.VALID_END)]
+    train_end = pd.Timestamp(train_end)
+    train = usable[:train_end]
+    valid = usable[train_end + pd.Timedelta(days=1) : pd.Timestamp(valid_end)]
     return (train[columns], train[features.TARGET]), (valid[columns], valid[features.TARGET])
 
 
-def train_lgbm(table: pd.DataFrame, columns: list[str], params: dict | None = None) -> lgb.LGBMRegressor:
-    (X, y), (Xv, yv) = split(table, columns)
-    model = lgb.LGBMRegressor(**(params or PARAMS))
+def train_lgbm(
+    table: pd.DataFrame,
+    columns: list[str],
+    params: dict | None = None,
+    train_end=config.TRAIN_END,
+    n_estimators: int | None = None,
+) -> lgb.LGBMRegressor:
+    """Train on the days up to `train_end`.
+
+    By default the number of trees is chosen by early stopping on 2022-2023.
+    With `n_estimators` given, exactly that many trees are built and no later
+    data are looked at (used for the roll-outs inside the training years).
+    """
+    (X, y), (Xv, yv) = split(table, columns, train_end)
+    params = dict(params or PARAMS)
+    if n_estimators is not None:
+        params["n_estimators"] = n_estimators
+        return lgb.LGBMRegressor(**params).fit(X.to_numpy(), y)
+    model = lgb.LGBMRegressor(**params)
     model.fit(
         X.to_numpy(), y, eval_X=Xv.to_numpy(), eval_y=yv,
         callbacks=[lgb.early_stopping(EARLY_STOPPING_ROUNDS, verbose=False)],
@@ -92,15 +109,21 @@ def observed_driver_paths(table: pd.DataFrame, columns: list[str], starts: pd.Da
     return np.stack([values[i : i + HORIZON] for i in first])
 
 
-def score_with_observed_weather(model, table, columns, observed, name) -> pd.DataFrame:
+def observed_weather_paths(model, table, columns, observed, starts, offsets=None) -> np.ndarray:
+    """Roll-outs from each origin with the recorded weather, shape (origins, 90)."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return roll_model(
+            model, observed[starts].to_numpy(), observed_driver_paths(table, columns, starts),
+            state_array, offsets,
+        )
+
+
+def score_with_observed_weather(model, table, columns, observed, name, offsets=None) -> pd.DataFrame:
     """Roll-out error on 2022-2023 when the future weather is the observed one."""
     first = pd.Timestamp(config.TRAIN_END) + pd.Timedelta(days=1)
     starts = evaluate.origins(first, str(config.VALID_END), observed)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        paths = roll_model(
-            model, observed[starts].to_numpy(), observed_driver_paths(table, columns, starts), state_array
-        )
+    paths = observed_weather_paths(model, table, columns, observed, starts, offsets)
     lookup = dict(zip(starts, paths))
     errors = evaluate.path_errors(lookup.__getitem__, starts, observed, last_target=str(config.VALID_END))
     summary = evaluate.summarise(errors)

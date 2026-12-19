@@ -1,7 +1,10 @@
 horizon,model,n,mae,rmse,bias,crps,coverage_80,width_80
-30,LightGBM + ESP,700,3.992,6.362,-0.606,2.92,0.601,8.032
-60,LightGBM + ESP,670,7.016,10.069,1.36,4.845,0.53,13.908
-90,LightGBM + ESP,640,9.937,14.044,3.82,6.863,0.491,19.182
-30,Extra Trees + ESP,700,4.204,6.546,-0.38,3.133,0.466,7.324
-60,Extra Trees + ESP,670,7.375,10.332,1.467,5.219,0.4,12.692
-90,Extra Trees + ESP,640,10.22,14.022,3.704,7.161,0.388,17.406
+30,"LightGBM + ESP, weather spread only",700,3.993,6.329,-0.546,2.922,0.57,8.023
+60,"LightGBM + ESP, weather spread only",670,6.983,10.118,1.412,4.85,0.545,14.075
+90,"LightGBM + ESP, weather spread only",640,9.9,14.123,3.865,6.877,0.472,19.209
+30,LightGBM + ESP + model error,700,4.179,6.261,-0.516,2.901,0.781,11.455
+60,LightGBM + ESP + model error,670,7.245,10.338,1.077,4.961,0.758,19.067
+90,LightGBM + ESP + model error,640,10.064,14.308,3.035,6.946,0.708,25.145
+30,"Extra Trees + ESP, weather spread only",700,4.227,6.573,-0.38,3.146,0.466,7.352
+60,"Extra Trees + ESP, weather spread only",670,7.39,10.353,1.456,5.233,0.394,12.716
+90,"Extra Trees + ESP, weather spread only",640,10.209,14.012,3.705,7.161,0.38,17.415
