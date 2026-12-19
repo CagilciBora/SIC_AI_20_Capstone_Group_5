@@ -29,3 +29,4 @@ data/processed/**
 
 # Course material that is not ours to redistribute (keep locally)
 docs/sic_capstone_guide.pdf
+logs/

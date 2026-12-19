@@ -56,3 +56,24 @@ published only as period totals, spread evenly over the days).
 After collecting, run the build command above. It extends `storage_daily.parquet`
 to yesterday and writes `../reports/tables/storage_coverage.md`, which lists the
 days per source, the remaining gaps and the values to review.
+
+## Automatic collection
+
+`scripts/daily_collect.sh` runs the collectors that lose data when a day is skipped
+(today's weather forecasts, the İSKİ page, the third-party list), and on Mondays ERA5
+and the archive of past forecasts. On Bora's machine it is in the crontab:
+
+```
+30 9,19 * * * "<project folder>/scripts/daily_collect.sh"
+```
+
+Each run writes `logs/collect_<date>.log`; a line starting with `FAILED` marks a collector that did not finish.
+
+## İBB files saved but not used by the pipeline
+
+| File in `raw/ibb/` | Content |
+|---|---|
+| `istanbula-verilen-temiz-su-miktarlar-tr-en.xlsx` | Water supplied to the city per month, 2009–2023 (thousand m³ to 2019, m³ from 2020; Dec 2019 incomplete) |
+| `m3-in-total-since-1991.xlsx` | Billed consumption per year since 1991 |
+| `ilce-baznda-su-tuketim-miktar-2000-2015.xlsx` | Billed consumption per district and year (2001–2004 clearly incomplete) |
+

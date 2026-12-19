@@ -93,6 +93,20 @@ def add_model_error(
 
 FORECAST_LEADS = 7
 
+# The spread of the paths (weather scenarios plus model error) is still too narrow
+# at long horizons: on 2022-2023 the 80% band held 78% / 76% / 71% of outcomes at
+# 30 / 60 / 90 days. Each path's distance from the ensemble median is therefore
+# stretched by a factor that grows linearly to 1.15 at day 90. The value 0.15 was
+# fitted on 2022-2023 only (coverage 81% / 81% / 80% there).
+SPREAD_GROWTH = 0.15
+
+
+def widen(paths: np.ndarray, growth: float = SPREAD_GROWTH) -> np.ndarray:
+    """Stretch the paths around their median, by 1 + growth * day / 90 on each day."""
+    factor = 1.0 + growth * np.arange(1, paths.shape[1] + 1) / config.HORIZON_DAYS
+    median = np.median(paths, axis=0)
+    return np.clip(median + (paths - median) * factor, 0.0, 100.0)
+
 
 def forecast_lookup(archive: pd.DataFrame) -> dict[str, pd.DataFrame]:
     """Archived deterministic forecasts as tables: rows = target day, columns = lead in days."""
@@ -105,34 +119,74 @@ def forecast_lookup(archive: pd.DataFrame) -> dict[str, pd.DataFrame]:
     return out
 
 
+ERA5_DELAY_DAYS = 5
+MIN_PAIRS_FOR_BIAS = 120
+
+
+def bias_factors(origin: pd.Timestamp, weather: pd.DataFrame, lookup: dict[str, pd.DataFrame]) -> dict[tuple[str, int], float]:
+    """Scale factors that bring the archived forecasts to the level of ERA5.
+
+    For rain and evaporation, per side and lead: total ERA5 amount divided by
+    total forecast amount over all days that were already verified when the
+    forecast was made (ERA5 available, i.e. at least 5 days before the origin).
+    With fewer than 120 such days the factor is 1. Kept between 0.5 and 2.
+    """
+    known_until = origin - pd.Timedelta(days=ERA5_DELAY_DAYS)
+    factors = {}
+    for column, table in lookup.items():
+        if column.startswith("tmean"):
+            continue
+        truth = weather[column]
+        for lead in range(1, FORECAST_LEADS + 1):
+            forecast = table[lead][:known_until].dropna()
+            factor = 1.0
+            if len(forecast) >= MIN_PAIRS_FOR_BIAS and forecast.sum() > 0:
+                factor = float(np.clip(truth.reindex(forecast.index).sum() / forecast.sum(), 0.5, 2.0))
+            factors[(column, lead)] = factor
+    return factors
+
+
 def insert_issued_forecast(origin: pd.Timestamp, scenario_weather: dict[str, np.ndarray],
-                           lookup: dict[str, pd.DataFrame]) -> bool:
+                           lookup: dict[str, pd.DataFrame], weather: pd.DataFrame | None = None,
+                           honest_delay: bool = False, correct_bias: bool = False) -> bool:
     """Replace days 1-7 of every scenario with the forecast issued on the origin day.
 
     The forecast for day origin + k is the one made k days earlier. Returns
     False, and changes nothing, if any of the 7 days is not in the archive.
+
+    honest_delay -- also replace the last 5 observed days (origin-4 ... origin)
+                    with the one-day-ahead forecasts for them, because ERA5 for
+                    those days did not exist yet on the origin day
+    correct_bias -- scale forecast rain and evaporation with `bias_factors`
     """
-    values = {}
+    factors = bias_factors(origin, weather, lookup) if correct_bias else {}
+    future, recent = {}, {}
     for column, table in lookup.items():
-        picked = [table[k].get(origin + pd.Timedelta(days=k), np.nan) for k in range(1, FORECAST_LEADS + 1)]
-        if np.isnan(picked).any():
+        picked = [table[k].get(origin + pd.Timedelta(days=k), np.nan) * factors.get((column, k), 1.0)
+                  for k in range(1, FORECAST_LEADS + 1)]
+        latest = [table[1].get(origin - pd.Timedelta(days=d), np.nan) * factors.get((column, 1), 1.0)
+                  for d in range(ERA5_DELAY_DAYS - 1, -1, -1)]
+        if np.isnan(picked).any() or (honest_delay and np.isnan(latest).any()):
             return False
-        values[column] = picked
+        future[column], recent[column] = picked, latest
     first = scenarios.HISTORY_DAYS
-    for column, picked in values.items():
-        scenario_weather[column][:, first : first + FORECAST_LEADS] = picked
+    for column in lookup:
+        scenario_weather[column][:, first : first + FORECAST_LEADS] = future[column]
+        if honest_delay:
+            scenario_weather[column][:, first - ERA5_DELAY_DAYS : first] = recent[column]
     return True
 
 
 def run(model, columns: list[str], weather: pd.DataFrame, observed: pd.Series, starts: pd.DatetimeIndex,
-        bank, rng: np.random.Generator, lookup: dict[str, pd.DataFrame] | None = None):
+        bank, rng: np.random.Generator, lookup: dict[str, pd.DataFrame] | None = None,
+        honest_delay: bool = False, correct_bias: bool = False):
     """Forecast paths for every origin: (paths incl. model error, origins that used an issued forecast)."""
     driver_columns = columns[len(features.STATE_COLUMNS) :]
     drivers, sizes, with_forecast = [], [], []
     for origin in starts:
         scenario_weather, years = scenarios.esp_weather(origin, weather)
         scenario_weather = {c: v.copy() for c, v in scenario_weather.items()}
-        if lookup is not None and insert_issued_forecast(origin, scenario_weather, lookup):
+        if lookup is not None and insert_issued_forecast(origin, scenario_weather, lookup, weather, honest_delay, correct_bias):
             with_forecast.append(origin)
         drivers.append(scenarios.driver_paths(origin, scenario_weather, driver_columns))
         sizes.append(len(years))
@@ -141,7 +195,7 @@ def run(model, columns: list[str], weather: pd.DataFrame, observed: pd.Series, s
         warnings.simplefilter("ignore")
         raw = roll_model(model, start_levels, np.concatenate(drivers), lgbm.state_array)
     paths = {
-        origin: add_model_error(part, origin, bank, rng)
+        origin: widen(add_model_error(part, origin, bank, rng))
         for origin, part in zip(starts, np.split(raw, np.cumsum(sizes)[:-1]))
     }
     return paths, pd.DatetimeIndex(with_forecast)
@@ -170,7 +224,9 @@ def evaluate_period(name, model, columns, table, weather, observed, record, firs
 
     starts = evaluate.origins(first, last, observed)
     starts = starts[starts <= weather[list(features.WEATHER_INPUTS)].dropna().index[-1]]
-    paths, with_forecast = run(model, columns, weather, observed, starts, bank, rng, lookup)
+    # Where issued forecasts are used, the last 5 days before the origin also come from
+    # forecasts: ERA5 for those days did not exist yet on the forecast day.
+    paths, with_forecast = run(model, columns, weather, observed, starts, bank, rng, lookup, honest_delay=True)
     change = table[features.TARGET].where(table[features.TARGET_OK])
     history = baselines.HistoricalChanges(observed, record)
     history_paths = {origin: history.paths(origin) for origin in starts}

@@ -48,6 +48,7 @@ class Variant:
     seeds: int = 1  # average this many models that differ only in their random seed
     trees: int = TREES
     direct: bool = False  # also fit the direct-horizon benchmark
+    demand: bool = False  # water supplied in the same month one year earlier, as a driver
 
 
 def side_features(rain, et0, tmean, side, long_windows, wetness_decays=()):
@@ -128,6 +129,10 @@ class Data:
 
 
 def evaluate(variant: Variant, data: Data) -> pd.DataFrame:
+    full_calendar = data.calendar
+    if variant.demand:
+        data = __import__("copy").copy(data)
+        data.calendar = np.column_stack([full_calendar, data.demand_last_year])
     arrays = {c: data.weather[c].to_numpy() for c in data.weather.columns}
     observed_features = np.column_stack(list(weather_features(arrays, variant).values()) + [data.calendar])
     history_days = max(90, *variant.long_windows) if variant.long_windows else 90
@@ -266,6 +271,10 @@ ROUND_3 = [
 ]
 
 
+ROUND_6 = [
+    Variant("current model"),
+    Variant("+ water supplied in the same month last year", demand=True),
+]
 ROUND_4 = [
     Variant("current model", direct=True),
     Variant("recent changes + rain can only raise the level", monotone=True, direct=True, **AR),
@@ -275,9 +284,13 @@ ROUND_4 = [
 def main() -> None:
     """Usage: model_improvement_experiments.py [round number] [folder with the extra ERA5 files]."""
     which = sys.argv[1] if len(sys.argv) > 1 else "1"
-    variants = {"1": ROUND_1, "2": ROUND_2, "3": ROUND_3, "4": ROUND_4, "5": ROUND_4}[which]
+    variants = {"1": ROUND_1, "2": ROUND_2, "3": ROUND_3, "4": ROUND_4, "5": ROUND_4, "6": ROUND_6}[which]
     extra = {side: f"{sys.argv[2]}/{name}" for side, name in EXTRA_POINTS.items()} if which == "3" else None
     data = load(extra)
+    if which == "6":  # monthly supplied water 2000-2023 built from two IBB files (see the status log)
+        monthly = pd.read_csv(sys.argv[2], index_col=0, parse_dates=True).iloc[:, 0]
+        last_year = (data.days - pd.DateOffset(years=1)).to_period("M").to_timestamp()
+        data.demand_last_year = monthly.reindex(last_year).to_numpy()
     if which == "5":  # the two candidates again, but with the post-2024 gap pattern laid over 2020-2022
         data.punch_gaps(pd.read_parquet(config.PROCESSED / "storage_daily.parquet"), "2020-01-01")
     results = []

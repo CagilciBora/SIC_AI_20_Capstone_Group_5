@@ -1,0 +1,5 @@
+,mae_observed_weather,mae_observed_weather,mae_observed_weather,bias_observed_weather,bias_observed_weather,bias_observed_weather,mae_esp,mae_esp,mae_esp,bias_esp,bias_esp,bias_esp,crps_esp,crps_esp,crps_esp
+horizon,30,60,90,30,60,90,30,60,90,30,60,90,30,60,90
+variant,,,,,,,,,,,,,,,
+current model,2.25,3.47,4.46,0.44,0.9,1.36,3.5,6.06,8.04,-0.58,-0.29,0.34,2.61,4.39,5.9
++ water supplied in the same month last year,2.38,3.76,4.91,0.19,0.45,0.74,3.62,6.32,8.46,-0.84,-0.75,-0.33,2.69,4.58,6.18

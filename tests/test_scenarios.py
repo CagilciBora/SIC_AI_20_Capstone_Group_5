@@ -70,3 +70,12 @@ def test_live_weather_takes_each_day_from_the_right_source():
     # The first future day must be one of the 51 ensemble values for 19 December.
     _, members = scenarios.read_members(folder, "ensemble")
     assert set(arrays["precip_mm_european"][:, 90]) <= set(members["precip_mm_european"][:, 0])
+
+
+def test_widen_keeps_the_median_and_stretches_late_days_more():
+    from reservoir import hindcast
+
+    paths = np.tile(np.array([[40.0], [50.0], [60.0]]), (1, 90))
+    wide = hindcast.widen(paths, growth=0.2)
+    assert np.allclose(np.median(wide, axis=0), 50.0)
+    assert np.isclose(wide[2, -1], 62.0) and wide[2, 0] < wide[2, -1]

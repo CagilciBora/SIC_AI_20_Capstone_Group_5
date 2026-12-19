@@ -65,7 +65,7 @@ def run(n_paths: int = N_PATHS) -> tuple[pd.DataFrame, dict]:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         paths = roll_model(model, np.full(n_paths, observed[origin]), drivers, lgbm.state_array)
-    paths = hindcast.add_model_error(paths, origin, bank, rng, draws=1)
+    paths = hindcast.widen(hindcast.add_model_error(paths, origin, bank, rng, draws=1))
 
     days = pd.date_range(origin + pd.Timedelta(days=1), periods=config.HORIZON_DAYS)
     summary = summarise_paths(paths, days)
