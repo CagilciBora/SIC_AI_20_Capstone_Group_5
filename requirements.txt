@@ -1,0 +1,8 @@
+# For the Streamlit app only (e.g. Hugging Face Spaces). Development uses pyproject.toml with uv.
+streamlit
+altair
+numpy
+pandas
+pyarrow
+lightgbm
+holidays

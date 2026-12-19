@@ -32,3 +32,15 @@ notebooks/       EDA and report figures only; logic lives in src/
 
 Milestone 1 (scaffold and environment) is done. See section 9 of docs/project_brief.md
 for the current state and the next step.
+
+## The app
+
+```
+uv run python -m reservoir.forecast          # today's forecast; also refreshes app/data/
+uv run streamlit run app/streamlit_app.py
+```
+
+Three pages: **Today** (current level, 90-day fan chart, chance of falling below 30%), **Scenario**
+(consumption, transfer and rainfall sliders) and **Replay** (the forecast made on a past day next to
+what happened). The app reads only `app/data/`, so it can be hosted without the raw data;
+`requirements.txt` lists what a host such as Hugging Face Spaces needs.

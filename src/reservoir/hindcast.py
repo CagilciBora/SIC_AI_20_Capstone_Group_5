@@ -83,12 +83,18 @@ def add_model_error(
     45 calendar days of this origin's day of the year (errors are larger in the
     wet season). Using whole tracks keeps the way errors build up over time.
     """
+    tracks = draw_error_tracks(len(paths) * draws, origin, bank, rng)
+    return np.clip(np.repeat(paths, draws, axis=0) - tracks, 0.0, 100.0)
+
+
+def draw_error_tracks(n: int, origin: pd.Timestamp, bank: tuple[pd.DatetimeIndex, np.ndarray],
+                      rng: np.random.Generator) -> np.ndarray:
+    """`n` error tracks from the bank, from origins within 45 calendar days of this one."""
     bank_starts, bank_errors = bank
     distance = np.abs(bank_starts.day_of_year.to_numpy() - origin.day_of_year)
     distance = np.minimum(distance, 365 - distance)
     pool = np.flatnonzero(distance <= SEASON_WINDOW_DAYS)
-    chosen = rng.choice(pool, size=len(paths) * draws)
-    return np.clip(np.repeat(paths, draws, axis=0) - bank_errors[chosen], 0.0, 100.0)
+    return bank_errors[rng.choice(pool, size=n)]
 
 
 FORECAST_LEADS = 7

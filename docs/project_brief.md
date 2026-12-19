@@ -347,4 +347,10 @@ The report is drafted as a `.docx` with python-docx or docx-js, in academic Engl
   - **Worth of the issued 7-day forecast:** without it (ESP only) the test MAE is 4.3 / 8.1 / 9.9; with it 3.7 / 7.4 / 9.8.
   - **Band calibration (item 8).** `hindcast.widen` stretches each path around the median, growing to 1.15 at day 90; the factor was fitted on 2022–2023 (coverage 81% / 81% / 80%). Test coverage is now 78% / 73% / 71% (was 75% / 70% / 68%).
   - **Current test-period numbers (replace those of the M7 entry):** MAE 3.65 / 7.40 / 9.83, CRPS 2.66 / 5.47 / 7.45. Warning on days still at or above 30%: AUC 0.96 / 0.94 / 0.90; at alarm level 0.5 recall 46% / 43% / 44%, precision 100% / 60% / 53%. Lead time at 90 days, alarm 0.5 / 0.2: 8 Nov 2024: 21 / 42; 27 Sep 2025: 40 / 64. Tables and figures regenerated.
+- 2026-12-19 (evening): **M9: the Streamlit app runs locally.** `app/streamlit_app.py` with the three pages of section 2 item 9.
+  - `reservoir.forecast` was rebuilt around a `Bundle` (weather scenarios, fixed model-error tracks, reference consumption and transfers of the same days last year). `compute_paths` recomputes all 500 paths under a scenario in about 0.3 s; `export_app_data` writes `app/data/` (6 MB: model, bundle, recent record, hindcast tables), the only thing the app reads.
+  - Scenario page: consumption −20…+10%, transfers ±50%, rainfall ×0.5…×1.5. "Days gained" = change of the median level after 90 days, expressed in days of city consumption. Example from 18 Dec 2026: consumption −20% gives +2.8 points, about 10 days.
+  - "Days of water" on the Today page is stored volume divided by the last 7 days' mean consumption (215 days on 18 Dec 2026), labelled as valid only without rain and transfers.
+  - Checked with Streamlit's test runner (no exceptions, sliders react) and with screenshots of all three pages.
+  - **Not done:** hosting on Hugging Face Spaces (needs an account and the repository to be pushed) and the daily refresh of `app/data/` there. Locally, `reservoir.clean.build` and `reservoir.forecast` have to be run after the collectors; they are not in the cron job yet.
 
