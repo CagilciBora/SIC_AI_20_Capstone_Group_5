@@ -14,6 +14,7 @@ data/raw/**
 # İSKİ captures are small and cannot be downloaded again later, so they are kept
 !data/raw/iski/**/*.json
 !data/raw/iski/**/*.html
+!data/raw/third_party/**/*.json
 data/interim/**
 !data/interim/.gitkeep
 data/processed/**
