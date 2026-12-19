@@ -101,8 +101,30 @@ class Data:
         self.calendar = features.calendar_features(self.days).to_numpy(dtype=float)
         self.position = pd.Series(np.arange(len(self.days)), index=self.days)
 
-    def history(self, i: np.ndarray) -> np.ndarray:
-        return np.stack([self.level[k - 30 : k + 1] for k in i])
+        self.history_level = self.level  # what the forecaster sees before the origin
+        self.origin_ok = np.ones(len(self.days), dtype=bool)
+
+    def history(self, i: np.ndarray, seen: bool = False) -> np.ndarray:
+        level = self.history_level if seen else self.level
+        return np.stack([level[k - 30 : k + 1] for k in i])
+
+    def punch_gaps(self, storage: pd.DataFrame, first: str) -> None:
+        """Hide levels from `first` on in the pattern of the real record after 19 Feb 2024.
+
+        Hidden days in gaps of at most 7 days are filled by linear interpolation,
+        longer gaps stay missing: exactly how the real record was built. Only
+        what the forecaster sees changes; training and scoring use the true levels.
+        """
+        pattern = storage.loc["2024-02-20":, "source"].isin(features.OBSERVED_SOURCES).to_numpy()
+        start = self.position[pd.Timestamp(first)]
+        pattern = pattern[: len(self.days) - start]
+        seen = pd.Series(self.level.copy(), index=self.days)
+        seen.iloc[start : start + len(pattern)] = np.where(pattern, seen.iloc[start : start + len(pattern)], np.nan)
+        seen = seen.interpolate(limit=7, limit_area="inside")
+        gap = seen.isna().astype(int).groupby(seen.notna().cumsum()).transform("sum")  # leave long gaps empty
+        self.history_level = seen.where(~((gap > 0) & seen.isna())).to_numpy()
+        self.origin_ok = np.ones(len(self.days), dtype=bool)
+        self.origin_ok[start : start + len(pattern)] = pattern
 
 
 def evaluate(variant: Variant, data: Data) -> pd.DataFrame:
@@ -139,6 +161,7 @@ def evaluate(variant: Variant, data: Data) -> pd.DataFrame:
                 return np.mean([m.predict(X) for m in members], axis=0)
 
         starts = pd.date_range(f"{cut + 1}-01-01", f"{cut + 2}-10-01", freq=f"{STEP_DAYS}D")
+        starts = starts[data.origin_ok[data.position[starts].to_numpy()]]
         i0 = data.position[starts].to_numpy()
 
         def roll(history, drivers):
@@ -153,7 +176,7 @@ def evaluate(variant: Variant, data: Data) -> pd.DataFrame:
 
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            obs_paths = roll(data.history(i0), np.stack([observed_features[i : i + H] for i in i0]))
+            obs_paths = roll(data.history(i0, seen=True), np.stack([observed_features[i : i + H] for i in i0]))
             drivers, sizes = [], []
             for origin, i in zip(starts, i0):
                 past_years = range(data.days[0].year + (1 if history_days > 90 else 0), origin.year)
@@ -167,7 +190,7 @@ def evaluate(variant: Variant, data: Data) -> pd.DataFrame:
                 calendar = np.broadcast_to(data.calendar[i : i + H], (len(source), H, data.calendar.shape[1]))
                 drivers.append(np.concatenate([weather_part, calendar], axis=-1))
                 sizes.append(len(source))
-            esp = roll(np.repeat(data.history(i0), sizes, axis=0), np.concatenate(drivers))
+            esp = roll(np.repeat(data.history(i0, seen=True), sizes, axis=0), np.concatenate(drivers))
         esp = np.split(esp, np.cumsum(sizes)[:-1])
         for n, i in enumerate(i0):
             for h in HORIZONS:
@@ -252,9 +275,11 @@ ROUND_4 = [
 def main() -> None:
     """Usage: model_improvement_experiments.py [round number] [folder with the extra ERA5 files]."""
     which = sys.argv[1] if len(sys.argv) > 1 else "1"
-    variants = {"1": ROUND_1, "2": ROUND_2, "3": ROUND_3, "4": ROUND_4}[which]
+    variants = {"1": ROUND_1, "2": ROUND_2, "3": ROUND_3, "4": ROUND_4, "5": ROUND_4}[which]
     extra = {side: f"{sys.argv[2]}/{name}" for side, name in EXTRA_POINTS.items()} if which == "3" else None
     data = load(extra)
+    if which == "5":  # the two candidates again, but with the post-2024 gap pattern laid over 2020-2022
+        data.punch_gaps(pd.read_parquet(config.PROCESSED / "storage_daily.parquet"), "2020-01-01")
     results = []
     for variant in variants:
         results.append(evaluate(variant, data))

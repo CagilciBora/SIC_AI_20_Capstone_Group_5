@@ -1,0 +1,7 @@
+,mae_observed_weather,mae_observed_weather,mae_observed_weather,bias_observed_weather,bias_observed_weather,bias_observed_weather,mae_esp,mae_esp,mae_esp,bias_esp,bias_esp,bias_esp,crps_esp,crps_esp,crps_esp
+horizon,30,60,90,30,60,90,30,60,90,30,60,90,30,60,90
+variant,,,,,,,,,,,,,,,
+current model,2.22,3.45,4.41,0.58,1.12,1.68,3.39,6.06,8.04,-0.42,-0.09,0.56,2.55,4.4,5.93
+"current model [direct, no roll-out]",,,,,,,3.69,6.4,8.16,0.67,1.51,1.85,3.69,6.4,8.16
+recent changes + rain can only raise the level,2.16,3.45,4.42,0.54,1.1,1.77,3.25,5.71,7.68,-0.5,0.0,0.82,2.37,4.04,5.49
+"recent changes + rain can only raise the level [direct, no roll-out]",,,,,,,3.6,6.37,8.06,0.68,1.42,1.42,3.6,6.37,8.06
