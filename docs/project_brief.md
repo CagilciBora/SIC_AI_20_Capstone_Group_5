@@ -75,7 +75,7 @@ Findings already established in assignment 1 (the code should reproduce them):
 (b) save the **raw response** (HTML/JSON/XLSX) under `data/raw/` with a timestamp before parsing;
 (c) support a "manual drop" mode, where a person places downloaded files in `data/raw/...` and the parser picks them up.
 
-Never fabricate or interpolate values silently. Every row in processed data carries a `source` column (`ibb_file`, `iski_web`, `edevlet`, `news`, `derived`, `interpolated`).
+Never fabricate or interpolate values silently. Every row in processed data carries a `source` column (`ibb_file`, `iski_web`, `edevlet`, `news`, `third_party`, `derived`, `interpolated`; `third_party` is a site that republishes official figures, such as dolulukorani.com).
 
 ### 4.1 Historical (have it, or teammates can download it once from data.ibb.gov.tr)
 
