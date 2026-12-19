@@ -73,19 +73,73 @@ def parse_article(page: str) -> tuple[dict | None, str]:
     return {"date": day, "published": published_at, "total": total, "dams": dams}, "ok"
 
 
-def load_observations(raw_dir: Path = config.RAW_NEWS / "birgun") -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Observations from all saved articles, and the rejected files with reasons."""
+_TITLE_DAY = re.compile(r"(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)")
+_PCT = r"(?:yüzde\s*%?|%)\s*" + _NUMBER
+
+
+def _haberturk_patterns(day: pd.Timestamp) -> list[re.Pattern]:
+    """Sentence shapes that tie a city total to the article's own day.
+
+    Habertürk writes free prose and often quotes yesterday's or last year's
+    value next to today's, so a number is accepted only when the sentence
+    says "today", names the article's date, or calls it the general or total
+    rate.
+    """
+    month = next(name for name, number in _MONTHS.items() if number == day.month)
+    date_words = rf"{day.day}\s+{month}(?:\s+{day.year})?"
+    return [
+        re.compile(r"doluluk oran[ıi]\s+bugün\s+" + _PCT, re.IGNORECASE),
+        re.compile(date_words + r"(?:\s+\w+)?(?:\s+günü)?(?:\s+için)?\s+(?:barajların\s+|baraj\s+)?doluluk oran[ıi]\s+" + _PCT, re.IGNORECASE),
+        re.compile(r"doluluk oran[ıi]\s+" + date_words + r"\s+itibar[ıi]yla\s+" + _PCT, re.IGNORECASE),
+        re.compile(r"(?:toplam|genel)\s+doluluk oran[ıi]\s+" + _PCT, re.IGNORECASE),
+    ]
+
+
+def parse_haberturk(page: str) -> tuple[dict | None, str]:
+    """Figures in one Habertürk article; rejected unless exactly one total is tied to its day."""
+    title = re.search(r"<title>(.*?)</title>", page, re.S)
+    published = re.search(r'"datePublished"\s*:\s*"([^"]+)"', page)
+    if not title or not published:
+        return None, "no title or publication date"
+    published_at = pd.Timestamp(published.group(1)).tz_localize(None)
+    day = published_at.normalize()
+    title_days = {
+        (int(d), _MONTHS[_lower_tr(m)])
+        for d, m in _TITLE_DAY.findall(html.unescape(title.group(1)))
+        if _lower_tr(m) in _MONTHS
+    }
+    if (day.day, day.month) not in title_days:
+        return None, "title does not name the publication day"
+
+    text = _text(page)
+    totals = set()
+    for pattern in _haberturk_patterns(day):
+        totals |= {float(v.replace(",", ".")) for v in pattern.findall(text)}
+    if len(totals) != 1:
+        return None, f"expected one city total tied to the day, found {sorted(totals)}"
+    total = totals.pop()
+    if not 0 < total <= 100:
+        return None, f"city total out of range: {total}"
+    return {"date": day, "published": published_at, "total": total, "dams": {}}, "ok"
+
+
+_OUTLETS = {"birgun": parse_article, "haberturk": parse_haberturk}
+
+
+def load_observations(raw_dir: Path = config.RAW_NEWS) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Observations from all saved articles of all outlets, and the rejected files with reasons."""
     records = []
     rejected = []
-    for path in sorted(raw_dir.glob("*.html")):
-        parsed, reason = parse_article(path.read_text(encoding="utf-8", errors="replace"))
-        if parsed is None:
-            rejected.append((path.name, reason))
-            continue
-        common = ("birgun", parsed["published"], "news")
-        records.append((parsed["date"], "total", "pct", parsed["total"], *common))
-        for dam, value in parsed["dams"].items():
-            records.append((parsed["date"], dam, "pct", value, *common))
+    for outlet, parser in _OUTLETS.items():
+        for path in sorted((raw_dir / outlet).glob("*.html")):
+            parsed, reason = parser(path.read_text(encoding="utf-8", errors="replace"))
+            if parsed is None:
+                rejected.append((f"{outlet}/{path.name}", reason))
+                continue
+            common = (outlet, parsed["published"], "news")
+            records.append((parsed["date"], "total", "pct", parsed["total"], *common))
+            for dam, value in parsed["dams"].items():
+                records.append((parsed["date"], dam, "pct", value, *common))
     return (
         pd.DataFrame(records, columns=COLUMNS),
         pd.DataFrame(rejected, columns=["file", "reason"]),

@@ -253,4 +253,20 @@ The report is drafted as a `.docx` with python-docx or docx-js, in academic Engl
   - **Decision taken (reversible, tell Bora):** modelling uses **pure ERA5** for the whole period (`weather.load_weather(product="era5")`, written to `data/processed/weather_daily.parquet`), because one product with a stable bias can be corrected per side, while a series that changes product in the middle of the training period cannot. The original files stay untouched, are still used to reproduce the assignment 1 numbers (60 of 60 still match), and are written to `weather_assignment1_daily.parquet`. This follows section 4.3, which names ERA5.
   - **Limits to remember:** ERA5 is published about five days late (latest day 13 Dec 2026 on 19 Dec), so the days just before a forecast start must come from the IFS analysis or forecast and need the same bias treatment; forecasts are IFS-based and wetter than ERA5, so forecast rainfall must be bias-corrected to the ERA5 scale (or both to the gauges) before entering the model.
   - `uv run python -m reservoir.collect.open_meteo` downloads pure ERA5 and extends the original files; new days are saved as separate raw files, the originals are never rewritten.
+- 2026-12-19 (night): **M3 first complete pass: `storage_daily.parquet` now runs 2000-10-23 → 2026-12-18.** Rebuild with `uv run python -m reservoir.clean.build`; coverage in `reports/tables/storage_coverage.md`.
+  - **Coverage of the 1,033 days after 19 Feb 2024:** 553 observed (İSKİ responses 129, news 270, third party 154), 389 interpolated (gaps of at most 7 days, `source = interpolated`, `flag = gap_filled_linear`), 91 missing in 10 gaps of 8–11 days (`flag = missing`, value empty).
+  - **Sources and how they were verified:**
+    - `iski_web`: live Playwright captures plus Wayback Machine copies of the same responses (two decimals). No two captures disagree.
+    - `news`: BirGün's daily article (309 found through its "baraj" tag pages, which stop at page 100, and the Wayback index; 305 parsed, 4 rejected for stating several totals). It equals İSKİ to 0.03 points on all 41 shared days. Habertürk (44 articles known to the Wayback index only, because its robots.txt disallows tag and search pages; 24 parsed) is used only where BirGün has nothing: it is off by up to 0.17 on shared days.
+    - `third_party`: dolulukorani.com daily list, 16 Apr 2026 onwards, one decimal, within 0.06 of İSKİ on 18 shared days. Its `dsi_official` list is rejected (up to 1.5 points off).
+    - e-Devlet is not used (CAPTCHA).
+  - **Independent check:** the lowest observed value in 2025 is 17.12% on 7 Dec 2025, exactly the figure quoted in the project report.
+  - **Jumps listed for review:** +3.37 on 27 Dec 2024 (four wet days in ERA5 before it), +3.37 on 18 Feb 2025, +7.10 on 15 Oct 2026 (storm reported in the assignment 1 sources).
+  - **Not done yet in M3:**
+    - per-dam values after Feb 2024 exist only on İSKİ days (two decimals) and BirGün days (whole percentages); no per-dam interpolation;
+    - the date on which İSKİ's capacities changed (between 19 Dec 2024 and 19 Dec 2025) is not yet pinned down, so `total_m3` after the change still uses 868.683 million m³ (0.1% too high);
+    - daily consumption after 18 Feb 2024: only İSKİ's 14-day windows; nothing merged yet;
+    - the Wayback download is unfinished (the archive answers slowly and often with HTTP 503); re-running `uv run python -m reservoir.collect.wayback` resumes it and can only add observed days;
+    - unused options for the remaining gaps: BirGün's "same date in previous years" table (whole percentages) and its chart images of the last 14 days (no printed values; would need pixel measurement, about ±0.3 points).
+  - **For the model:** train and score on observed days; treat `interpolated` days as filled, not measured. More than a third of the post-2024 days are interpolated, so daily changes in the test period are smoother than reality.
 

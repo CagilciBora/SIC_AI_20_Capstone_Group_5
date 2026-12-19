@@ -43,5 +43,16 @@ Flags used so far: `unit_fixed_pct` (rows stored as 0–100 instead of 0–1),
 `annual_total_split_by_days` and `halfyear_total_split_by_days` (transfers
 published only as period totals, spread evenly over the days).
 
-The backfill after 19 Feb 2024 (milestone 3) and the weather fetcher
-(milestone 4) are added here when they exist.
+## Collectors (each saves the raw response first; all can be re-run)
+
+| Command | What it collects | Saved to |
+|---|---|---|
+| `uv run python -m reservoir.collect.iski` | İSKİ's public dam page, read with a browser (run `uv run playwright install chromium` once). Shows only the last 14 days, so run it at least every two weeks | `raw/iski/<UTC time>/` |
+| `uv run python -m reservoir.collect.wayback` | Wayback Machine copies of the same İSKİ responses (slow, resumable) | `raw/iski/wayback/` |
+| `uv run python -m reservoir.collect.news` | Daily dam articles of BirGün and Habertürk | `raw/news/<outlet>/` (not in git) |
+| `uv run python -m reservoir.collect.dolulukorani` | dolulukorani.com daily Istanbul total | `raw/third_party/dolulukorani/` |
+| `uv run python -m reservoir.collect.open_meteo` | Pure ERA5 for both points and new days for the original weather files | `raw/open_meteo/` |
+
+After collecting, run the build command above. It extends `storage_daily.parquet`
+to yesterday and writes `../reports/tables/storage_coverage.md`, which lists the
+days per source, the remaining gaps and the values to review.

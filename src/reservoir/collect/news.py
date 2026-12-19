@@ -123,8 +123,65 @@ def collect(raw_dir: Path = config.RAW_NEWS / "birgun") -> dict:
     return counts
 
 
+HABERTURK_PREFIX = "haberturk.com/istanbul-baraj-doluluk*"
+
+
+def list_haberturk(session: requests.Session) -> list[str]:
+    """Habertürk's dated dam articles known to the Wayback index.
+
+    Habertürk's robots.txt disallows its tag and search pages, so the Wayback
+    index is the only listing used; days it never saw are absent.
+    """
+    response = session.get(
+        CDX_URL,
+        params={"url": HABERTURK_PREFIX, "from": "20240101", "output": "json", "fl": "original", "collapse": "urlkey"},
+        timeout=180,
+    )
+    response.raise_for_status()
+    addresses = set()
+    for row in response.json()[1:]:
+        address = re.sub(r"^https?://(www\.)?", "", row[0].strip()).split("?")[0].split("#")[0]
+        address = address.removesuffix("-amp").rstrip("/")
+        if article_id(address):
+            addresses.add("https://www." + address)
+    return sorted(addresses)
+
+
+def collect_haberturk(raw_dir: Path = config.RAW_NEWS / "haberturk") -> dict:
+    """Download every listed Habertürk article not yet on disk."""
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    session = requests.Session()
+    session.headers["User-Agent"] = USER_AGENT
+    index_path = raw_dir / "index.json"
+    known = set(json.loads(index_path.read_text(encoding="utf-8"))) if index_path.exists() else set()
+    try:
+        known |= set(list_haberturk(session))
+    except requests.RequestException as error:
+        print("list_haberturk failed, keeping the saved list:", error)
+    index_path.write_text(json.dumps(sorted(known), indent=1), encoding="utf-8")
+
+    counts = {"listed": len(known), "already_present": 0, "downloaded": 0, "failed": 0}
+    for address in sorted(known):
+        path = raw_dir / f"{article_id(address)}.html"
+        if path.exists():
+            counts["already_present"] += 1
+            continue
+        try:
+            response = session.get(address, timeout=40)
+            response.raise_for_status()
+        except requests.RequestException as error:
+            counts["failed"] += 1
+            print("failed", address, error, flush=True)
+        else:
+            path.write_bytes(response.content)
+            counts["downloaded"] += 1
+        time.sleep(PAUSE_SECONDS)
+    return counts
+
+
 def main() -> None:
-    print(collect())
+    print("birgun", collect())
+    print("haberturk", collect_haberturk())
 
 
 if __name__ == "__main__":

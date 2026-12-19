@@ -59,6 +59,10 @@ def gather() -> dict[str, pd.DataFrame]:
     iski_all, unreadable = iski.load_observations()
     iski_latest, conflicts = iski.reconcile(iski_all)
     news_all, rejected = news.load_observations()
+    # Where two outlets report the same day, BirGün is kept: it matches İSKİ to
+    # 0.03 points on every shared day, while Habertürk is off by up to 0.17
+    # (it sometimes prints an earlier reading). `_series` keeps the last row.
+    news_all = news_all.sort_values("endpoint", ascending=False, kind="stable")
     return {
         "iski_web": iski_latest,
         "news": news_all,
