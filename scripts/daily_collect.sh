@@ -6,6 +6,7 @@
 #             the İSKİ page (its daily values reach back only 14 days),
 #             the third-party history list.
 # Mondays:    ERA5 weather and the archive of past deterministic forecasts.
+# Then:       rebuild the processed tables and today's forecast (app/data/).
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p logs
@@ -24,3 +25,7 @@ if [ "$(date +%u)" = "1" ]; then
     run reservoir.collect.open_meteo
     run reservoir.collect.previous_runs
 fi
+
+# Rebuild the tables and refresh today's forecast and the app data.
+run reservoir.clean.build
+run reservoir.forecast
