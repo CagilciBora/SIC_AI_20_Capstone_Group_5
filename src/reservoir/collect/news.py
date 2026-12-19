@@ -72,7 +72,11 @@ def list_articles_from_tag(session: requests.Session, first_year: int = 2024, ma
     old_pages = 0
     for page in range(1, max_pages + 1):
         response = session.get(TAG_URL, params={"p": page}, timeout=40)
-        response.raise_for_status()
+        if response.status_code != 200:
+            # The site refuses deep paging after many requests (HTTP 403 seen
+            # at page 100). Keep what was listed so far instead of losing it.
+            print(f"tag listing stopped at page {page}: HTTP {response.status_code}", flush=True)
+            break
         if "/haber/" not in response.text:
             break
         slugs = set(_ARTICLE_LINK.findall(response.text))
