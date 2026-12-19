@@ -315,4 +315,11 @@ The report is drafted as a `.docx` with python-docx or docx-js, in academic Engl
   - Only four crossings exist in the two periods, and after Feb 2024 almost half of the days have no published level, so the warning statistics rest on few independent events.
   - Outputs for figures and the Replay page: `data/processed/hindcast_daily.parquet`, `hindcast_warnings.parquet`.
   - Next: M8 (figures and tables for assignment 2), then M9 (app).
+- 2026-12-20: **M8 done: figures and tables for assignment 2.** `uv run python -m reservoir.plots` writes 17 figures to `reports/figures/`; `reports/README.md` maps every report section to its figures, tables and code.
+  - **Tuning** (`models/tuning.py`, `reports/tables/lgbm_tuning_cv.csv`): 24 random candidates and the default, 5 expanding-window folds on 2000–2021 with a 90-day gap. Best candidate 0.344 points RMSE against 0.356 for the default, while one fold differs from another by up to 0.24. The default settings are kept; the search is reported as evidence that the model is not sensitive to them.
+  - **SHAP** (`explain.py`, `reports/tables/feature_importance.csv`): the day's rain on the European side leads, then the 30- and 90-day rain-minus-evaporation balances, 3-day rain and the storage level.
+  - Seen in the 2025 case-study figure: from June 2025 every median forecast stayed above the published level; the summer draw-down was faster than the model expects. This is the test-period bias in one picture, and the natural place where the missing demand information shows.
+  - New numbers for the EDA text: storage falls on 70% of days (median −0.13 points); the 3.5% of days that rise by more than 1 point bring 52% of all refill.
+  - Not done: the report text itself (`.docx`); Bora asks for it when wanted.
+  - Next: M9, the Streamlit app.
 
