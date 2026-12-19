@@ -64,6 +64,37 @@ class Climatology:
         return roll_forward(self.level[origin], self.by_day.loc[days].to_numpy())
 
 
+class HistoricalChanges:
+    """Ensemble baseline: the level does what it did from this date in each past year.
+
+    One path per earlier year: today's level plus the change that year recorded
+    over the following 1 ... 90 days. It needs no weather and no model, and it
+    is the natural yardstick for the probability forecasts.
+    """
+
+    name = "Historical-change ensemble"
+
+    def __init__(self, level: pd.Series, record: pd.Series):
+        self.level = level  # observed levels, used for the starting point
+        self.record = record  # full daily record, used for past years' changes
+        self._values = record.to_numpy()
+
+    def paths(self, origin: pd.Timestamp) -> np.ndarray:
+        rows = []
+        for year in range(self.record.index[0].year, origin.year):
+            day = pd.Timestamp(year, origin.month, min(origin.day, 28) if origin.month == 2 else origin.day)
+            if day < self.record.index[0] or day + pd.Timedelta(days=HORIZON) >= origin:
+                continue
+            i = self.record.index.get_loc(day)
+            track = self._values[i : i + HORIZON + 1]
+            if not np.isnan(track).any():
+                rows.append(np.clip(self.level[origin] + track[1:] - track[0], 0.0, 100.0))
+        return np.stack(rows)
+
+    def __call__(self, origin: pd.Timestamp) -> np.ndarray:
+        return np.median(self.paths(origin), axis=0)
+
+
 class Sarimax:
     """ARMA model of the daily change with regression terms.
 
@@ -86,12 +117,15 @@ class Sarimax:
     ):
         self.level = level
         self.name = "SARIMAX, observed rain (upper bound)" if use_weather else "SARIMAX, calendar only"
-        drivers = pd.DataFrame(index=table.index)
+        # Calendar terms are known for any date, so the index runs 90 days past the record.
+        index = pd.date_range(table.index[0], table.index[-1] + pd.Timedelta(days=HORIZON))
+        drivers = pd.DataFrame(index=index)
         if use_weather:
             for name in WEATHER_DRIVERS:
                 drivers[name] = table[[f"{name}_{side}" for side in features.SIDES]].mean(axis=1)
+        calendar = features.calendar_features(index)
         for name in CALENDAR_DRIVERS:
-            drivers[name] = table[name]
+            drivers[name] = calendar[name]
         # Standardise with training statistics only.
         mean, std = drivers[:train_end].mean(), drivers[:train_end].std()
         self.drivers = ((drivers - mean) / std).dropna()

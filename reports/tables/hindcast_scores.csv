@@ -1,0 +1,31 @@
+period,horizon,model,n,mae,rmse,bias,crps,coverage_80,width_80
+validation 2022-2023,30,LightGBM roll-out,700,4.179,6.261,-0.516,2.901,0.781,11.455
+validation 2022-2023,60,LightGBM roll-out,670,7.245,10.338,1.077,4.961,0.758,19.067
+validation 2022-2023,90,LightGBM roll-out,640,10.064,14.308,3.035,6.946,0.708,25.145
+validation 2022-2023,30,Historical-change ensemble,700,4.809,7.488,-1.216,3.521,0.623,10.643
+validation 2022-2023,60,Historical-change ensemble,670,8.118,11.085,-0.441,5.688,0.603,17.527
+validation 2022-2023,90,Historical-change ensemble,640,10.951,14.392,1.123,7.765,0.575,23.214
+validation 2022-2023,30,Persistence,700,7.36,9.56,0.313,7.36,,
+validation 2022-2023,60,Persistence,670,12.297,14.44,2.769,12.297,,
+validation 2022-2023,90,Persistence,640,16.121,18.369,5.937,16.121,,
+validation 2022-2023,30,Day-of-year climatology,700,4.917,7.383,-0.226,4.917,,
+validation 2022-2023,60,Day-of-year climatology,670,8.031,10.932,0.991,8.031,,
+validation 2022-2023,90,Day-of-year climatology,640,10.825,14.239,2.523,10.825,,
+validation 2022-2023,30,"SARIMAX, calendar only",700,4.489,6.699,-0.278,4.489,,
+validation 2022-2023,60,"SARIMAX, calendar only",670,7.572,9.832,0.947,7.572,,
+validation 2022-2023,90,"SARIMAX, calendar only",640,10.359,13.062,2.525,10.359,,
+test 2024-2026,30,LightGBM roll-out,340,3.612,5.281,-0.916,2.647,0.75,11.278
+test 2024-2026,60,LightGBM roll-out,328,7.468,10.874,-2.616,5.56,0.695,17.795
+test 2024-2026,90,LightGBM roll-out,295,9.87,14.434,-3.309,7.535,0.678,23.124
+test 2024-2026,30,Historical-change ensemble,340,5.209,8.027,-3.228,3.848,0.662,11.443
+test 2024-2026,60,Historical-change ensemble,328,9.379,13.445,-4.982,7.147,0.5,18.123
+test 2024-2026,90,Historical-change ensemble,295,11.319,15.268,-5.076,8.401,0.492,24.005
+test 2024-2026,30,Persistence,340,9.148,10.803,-1.991,9.148,,
+test 2024-2026,60,Persistence,328,17.053,19.272,-1.996,17.053,,
+test 2024-2026,90,Persistence,295,21.667,24.608,0.631,21.667,,
+test 2024-2026,30,Day-of-year climatology,340,5.063,7.292,-2.095,5.063,,
+test 2024-2026,60,Day-of-year climatology,328,9.033,12.716,-3.666,9.033,,
+test 2024-2026,90,Day-of-year climatology,295,10.99,14.746,-3.548,10.99,,
+test 2024-2026,30,"SARIMAX, calendar only",340,4.654,6.868,-1.567,4.654,,
+test 2024-2026,60,"SARIMAX, calendar only",328,8.116,11.454,-3.25,8.116,,
+test 2024-2026,90,"SARIMAX, calendar only",295,10.543,14.121,-3.222,10.543,,

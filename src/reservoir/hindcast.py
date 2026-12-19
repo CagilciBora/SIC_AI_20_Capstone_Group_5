@@ -45,7 +45,8 @@ SEASON_WINDOW_DAYS = 45
 DRAWS_PER_SCENARIO = 5
 
 
-def model_error_bank(table: pd.DataFrame, columns: list[str], observed: pd.Series) -> tuple[pd.DatetimeIndex, np.ndarray]:
+def model_error_bank(table: pd.DataFrame, columns: list[str], observed: pd.Series,
+                     cuts: tuple[int, ...] | None = None) -> tuple[pd.DatetimeIndex, np.ndarray]:
     """90-day error tracks of the model itself, measured inside the training years.
 
     For each cut year the model is trained on everything up to that year and
@@ -57,7 +58,7 @@ def model_error_bank(table: pd.DataFrame, columns: list[str], observed: pd.Serie
     all_starts, all_errors = [], []
     position = pd.Series(np.arange(len(observed)), index=observed.index)
     truth = observed.to_numpy()
-    for cut in ERROR_BANK_CUTS:
+    for cut in cuts or ERROR_BANK_CUTS:
         model = lgbm.train_lgbm(table, columns, train_end=f"{cut}-12-31", n_estimators=ERROR_BANK_TREES)
         starts = evaluate.origins(f"{cut + 1}-01-01", f"{cut + 2}-10-01", observed, ERROR_BANK_STEP_DAYS)
         paths = lgbm.observed_weather_paths(model, table, columns, observed, starts)
@@ -90,33 +91,183 @@ def add_model_error(
     return np.clip(np.repeat(paths, draws, axis=0) - bank_errors[chosen], 0.0, 100.0)
 
 
-def main() -> None:
-    table, observed = load_table()
-    weather = pd.read_parquet(config.PROCESSED / "weather_daily.parquet")
-    columns = lgbm.feature_sets(table)["without demand and transfers"]
-    first = pd.Timestamp(config.TRAIN_END) + pd.Timedelta(days=1)
-    starts = evaluate.origins(first, str(config.VALID_END), observed)
-    rng = np.random.default_rng(config.SEED)
+FORECAST_LEADS = 7
 
-    bank = model_error_bank(table, columns, observed)
-    track = pd.DataFrame(bank[1][:, [29, 59, 89]], columns=[30, 60, 90])
-    print(f"model-error bank: {len(bank[0])} origins, {bank[0][0].date()} to {bank[0][-1].date()}")
-    print(pd.DataFrame({"mean error": track.mean(), "mean absolute error": track.abs().mean()}).round(2).T.to_string())
+
+def forecast_lookup(archive: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Archived deterministic forecasts as tables: rows = target day, columns = lead in days."""
+    names = {"precip_mm": "precip_mm", "et0_mm": "et0_mm", "tmean_c": "tmean_c"}
+    out = {}
+    for side in features.SIDES:
+        part = archive[archive["side"] == side]
+        for ours, theirs in names.items():
+            out[f"{ours}_{side}"] = part.pivot(index="date", columns="lead_days", values=theirs)
+    return out
+
+
+def insert_issued_forecast(origin: pd.Timestamp, scenario_weather: dict[str, np.ndarray],
+                           lookup: dict[str, pd.DataFrame]) -> bool:
+    """Replace days 1-7 of every scenario with the forecast issued on the origin day.
+
+    The forecast for day origin + k is the one made k days earlier. Returns
+    False, and changes nothing, if any of the 7 days is not in the archive.
+    """
+    values = {}
+    for column, table in lookup.items():
+        picked = [table[k].get(origin + pd.Timedelta(days=k), np.nan) for k in range(1, FORECAST_LEADS + 1)]
+        if np.isnan(picked).any():
+            return False
+        values[column] = picked
+    first = scenarios.HISTORY_DAYS
+    for column, picked in values.items():
+        scenario_weather[column][:, first : first + FORECAST_LEADS] = picked
+    return True
+
+
+def run(model, columns: list[str], weather: pd.DataFrame, observed: pd.Series, starts: pd.DatetimeIndex,
+        bank, rng: np.random.Generator, lookup: dict[str, pd.DataFrame] | None = None):
+    """Forecast paths for every origin: (paths incl. model error, origins that used an issued forecast)."""
+    driver_columns = columns[len(features.STATE_COLUMNS) :]
+    drivers, sizes, with_forecast = [], [], []
+    for origin in starts:
+        scenario_weather, years = scenarios.esp_weather(origin, weather)
+        scenario_weather = {c: v.copy() for c, v in scenario_weather.items()}
+        if lookup is not None and insert_issued_forecast(origin, scenario_weather, lookup):
+            with_forecast.append(origin)
+        drivers.append(scenarios.driver_paths(origin, scenario_weather, driver_columns))
+        sizes.append(len(years))
+    start_levels = np.repeat(observed[starts].to_numpy(), sizes)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        raw = roll_model(model, start_levels, np.concatenate(drivers), lgbm.state_array)
+    paths = {
+        origin: add_model_error(part, origin, bank, rng)
+        for origin, part in zip(starts, np.split(raw, np.cumsum(sizes)[:-1]))
+    }
+    return paths, pd.DatetimeIndex(with_forecast)
+
+
+def daily_summary(paths: dict[pd.Timestamp, np.ndarray], period: str) -> pd.DataFrame:
+    """Median and 10th/90th percentile of every forecast, for plots and the Replay page."""
+    frames = []
+    for origin, members in paths.items():
+        p10, median, p90 = np.percentile(members, [10, 50, 90], axis=0)
+        frames.append(pd.DataFrame({
+            "origin": origin, "date": pd.date_range(origin + pd.Timedelta(days=1), periods=members.shape[1]),
+            "median_pct": median, "p10_pct": p10, "p90_pct": p90, "period": period,
+        }))
+    return pd.concat(frames, ignore_index=True)
+
+
+ALARM_AT = 0.5
+ALARM_LEVELS = (0.2, 0.3, 0.5)
+
+
+def evaluate_period(name, model, columns, table, weather, observed, record, first, last, train_end,
+                    bank, rng, lookup=None) -> dict:
+    """All scores of one period. Baselines learn from the days up to `train_end` only."""
+    from .models import baselines
+
+    starts = evaluate.origins(first, last, observed)
+    starts = starts[starts <= weather[list(features.WEATHER_INPUTS)].dropna().index[-1]]
+    paths, with_forecast = run(model, columns, weather, observed, starts, bank, rng, lookup)
+    change = table[features.TARGET].where(table[features.TARGET_OK])
+    history = baselines.HistoricalChanges(observed, record)
+    history_paths = {origin: history.paths(origin) for origin in starts}
 
     rows = []
-    weather_only = esp_paths(lgbm.train_lgbm(table, columns), columns, weather, observed, starts)
-    with_error = {origin: add_model_error(paths, origin, bank, rng) for origin, paths in weather_only.items()}
-    trees = esp_paths(lgbm.train_extra_trees(table, columns), columns, weather, observed, starts)
-    for name, paths in [("LightGBM + ESP, weather spread only", weather_only),
-                        ("LightGBM + ESP + model error", with_error),
-                        ("Extra Trees + ESP, weather spread only", trees)]:
-        scores = evaluate.ensemble_scores(paths, observed, last_target=str(config.VALID_END))
-        summary = evaluate.summarise_ensemble(scores)
-        summary.insert(0, "model", name)
+    for label, ensemble in [("LightGBM roll-out", paths), (history.name, history_paths)]:
+        summary = evaluate.summarise_ensemble(evaluate.ensemble_scores(ensemble, observed, last))
+        summary.insert(0, "model", label)
         rows.append(summary.reset_index())
-    result = pd.concat(rows, ignore_index=True)
-    print(result.round(2).to_string(index=False))
-    result.round(3).to_csv(config.TABLES / "esp_validation.csv", index=False)
+    for baseline in [baselines.Persistence(observed), baselines.Climatology(observed, change, train_end),
+                     baselines.Sarimax(observed, table, train_end, use_weather=False)]:
+        summary = evaluate.summarise(evaluate.path_errors(baseline, starts, observed, last))
+        summary["crps"] = summary["mae"]  # for a single path CRPS equals the absolute error
+        summary.insert(0, "model", baseline.name)
+        rows.append(summary.reset_index())
+    scores = pd.concat(rows, ignore_index=True)
+    scores.insert(0, "period", name)
+
+    warn = {"LightGBM roll-out": evaluate.warning_table(paths, record),
+            history.name: evaluate.warning_table(history_paths, record)}
+    return {"name": name, "starts": starts, "with_forecast": with_forecast, "paths": paths,
+            "scores": scores, "warnings": warn}
+
+
+def main() -> None:
+    table, observed = load_table()
+    storage = pd.read_parquet(config.PROCESSED / "storage_daily.parquet")
+    record = storage["total_pct"]  # includes interpolated short gaps; used only to decide events
+    weather = pd.read_parquet(config.PROCESSED / "weather_daily.parquet")
+    lookup = forecast_lookup(pd.read_parquet(config.PROCESSED / "forecast_archive_daily.parquet"))
+    columns = lgbm.feature_sets(table)["without demand and transfers"]
+    rng = np.random.default_rng(config.SEED)
+    train_end, valid_end = str(config.TRAIN_END), str(config.VALID_END)
+
+    # Validation: model trained to 2021, error bank from inside 2000-2021, ESP only.
+    valid_model = lgbm.train_lgbm(table, columns)
+    trees = valid_model.best_iteration_
+    bank = model_error_bank(table, columns, observed)
+    valid = evaluate_period("validation 2022-2023", valid_model, columns, table, weather, observed,
+                            record[:valid_end], "2022-01-01", valid_end, train_end, bank, rng)
+
+    # Test: same number of trees, refitted on 2000-2023; error bank extended by the
+    # 2022-2023 roll-outs of the 2021 model; issued forecasts for days 1-7 where archived.
+    test_model = lgbm.train_lgbm(table, columns, train_end=valid_end, n_estimators=trees)
+    test_bank = model_error_bank(table, columns, observed, cuts=ERROR_BANK_CUTS + (2021,))
+    last_day = str(observed.dropna().index[-1].date())
+    test = evaluate_period("test 2024-2026", test_model, columns, table, weather, observed,
+                           record, "2024-01-01", last_day, valid_end, test_bank, rng, lookup)
+
+    config.TABLES.mkdir(parents=True, exist_ok=True)
+    pd.set_option("display.width", 200)
+    all_scores, all_warning, all_lead, all_reliability, daily, probabilities = [], [], [], [], [], []
+    for period in (valid, test):
+        print(f"\n=== {period['name']}: {len(period['starts'])} forecast days, "
+              f"{len(period['with_forecast'])} with an archived issued forecast for days 1-7 ===")
+        print(period["scores"].drop(columns="period").round(2).to_string(index=False))
+        all_scores.append(period["scores"])
+        daily.append(daily_summary(period["paths"], period["name"]))
+        for model_name, warn in period["warnings"].items():
+            tag = dict(period=period["name"], model=model_name)
+            all_warning.append(evaluate.warning_scores(warn, ALARM_AT).assign(**tag))
+            all_lead.append(evaluate.lead_times(warn, record, ALARM_AT).assign(**tag))
+            all_reliability.append(evaluate.reliability(warn).assign(**tag))
+            probabilities.append(warn.assign(**tag))
+    warning = pd.concat(all_warning, ignore_index=True)
+    lead = pd.concat(all_lead, ignore_index=True)
+    print(f"\n=== warning \"below 30% within H days\", alarm when probability >= {ALARM_AT} ===")
+    print(warning.round(3).to_string(index=False))
+    print("\n=== lead time in days before each crossing of 30% ===")
+    print(lead.to_string(index=False))
+
+    # The harder and more useful question: storage is still at or above 30% today.
+    # Shown for several alarm levels, because a lower level warns earlier but cries wolf more often.
+    everything = pd.concat(probabilities, ignore_index=True)
+    above = everything[everything["origin_pct"] >= config.THRESHOLD_PCT]
+    trade_off = []
+    for (period_name, model_name), part in above.groupby(["period", "model"], sort=False):
+        full = everything[(everything["period"] == period_name) & (everything["model"] == model_name)]
+        for alarm_at in ALARM_LEVELS:
+            scores = evaluate.warning_scores(part, alarm_at)
+            lead_part = evaluate.lead_times(full, record, alarm_at)
+            lead_part = lead_part.groupby("horizon")["lead_days"].agg(lambda d: " / ".join(map(str, d)))
+            scores["lead_days_per_crossing"] = scores["horizon"].map(lead_part)
+            trade_off.append(scores.assign(alarm_at=alarm_at, period=period_name, model=model_name))
+    trade_off = pd.concat(trade_off, ignore_index=True)
+    print("\n=== only days with storage still >= 30%; lead days listed per crossing in date order ===")
+    shown = ["period", "model", "alarm_at", "horizon", "n", "events", "brier", "auc", "hits", "misses",
+             "false_alarms", "precision", "recall", "lead_days_per_crossing"]
+    print(trade_off[shown].round(3).to_string(index=False))
+    trade_off[shown].round(4).to_csv(config.TABLES / "warning_trade_off_above_threshold.csv", index=False)
+
+    pd.concat(all_scores, ignore_index=True).round(3).to_csv(config.TABLES / "hindcast_scores.csv", index=False)
+    warning.round(4).to_csv(config.TABLES / "warning_scores.csv", index=False)
+    lead.to_csv(config.TABLES / "warning_lead_times.csv", index=False)
+    pd.concat(all_reliability, ignore_index=True).round(4).to_csv(config.TABLES / "warning_reliability.csv", index=False)
+    pd.concat(daily, ignore_index=True).to_parquet(config.PROCESSED / "hindcast_daily.parquet")
+    pd.concat(probabilities, ignore_index=True).to_parquet(config.PROCESSED / "hindcast_warnings.parquet")
 
 
 if __name__ == "__main__":
