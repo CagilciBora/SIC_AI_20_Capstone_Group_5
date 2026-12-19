@@ -230,4 +230,18 @@ The report is drafted as a `.docx` with python-docx or docx-js, in academic Engl
   - **Wayback Machine:** the Internet Archive holds copies of the same İSKİ responses on roughly 19 days between Jan 2024 and Dec 2025 (`uv run python -m reservoir.collect.wayback`, resumable, saves to `data/raw/iski/wayback/`). Each copy carries a 14-day daily window and 13 month-ends. The archive answers slowly (10–60 s per file, some HTTP 503), so the download takes hours; coverage will be reported when it finishes.
   - `reservoir.clean.iski` parses live and archived responses into one observation table and reports disagreements between captures.
   - **Still open:** daily values between the archived windows (news archives, not yet investigated); daily consumption after Feb 2024 outside those windows; merging everything into `storage_daily.parquet` with the coverage report.
+- 2026-12-19 (evening): **M4 archive check done: what Open-Meteo actually keeps** (tested with real requests for the European point; `ecmwf_ifs025` unless stated).
+
+  | Product | What it returns | Earliest date that returned data | Usable for the hindcast? |
+  |---|---|---|---|
+  | Historical Weather API (ERA5) | Observed-like daily weather | 2000 (files in `data/raw/open_meteo/`) | Training and ESP only |
+  | Historical Forecast API | One stitched series made of the first hours of each run; no lead times | `ecmwf_ifs025`: Feb 2024 (10 Feb has data, 15 Jan and 1 Mar do not); default "best match": 2021 | No: it is close to an analysis, not a forecast issued in advance |
+  | Previous Runs API | The forecast made 1 to 7 days earlier for each hour (`precipitation_previous_day1`…`day7`) | 5 Feb 2024 has day 1, 1 Feb 2024 has nothing; June 2023 has nothing | **Yes: deterministic forecast as issued, leads 1–7 days, from Feb 2024** |
+  | Single Runs API | One complete deterministic run, about 14 days | Run of 1 Jul 2026 exists, 1 Mar 2026 and older do not (about six months are kept) | Only for recent months |
+  | Ensemble API (51 members, about 15 days) | Current run only | Requests for past dates are refused (allowed range starts about three months back, and only the last 4 days hold values) | **No archive of ensemble members** |
+  | Seasonal API: EC46 (51 members, 45 days) and SEAS5 (51 members, about 197 days) | Current forecast only | Past dates return empty values | **No archive** |
+
+  - **Consequence for section 2.6:** the ensemble, EC46 and SEAS5 forecasts as issued in 2024–2025 cannot be obtained from Open-Meteo, and the project report's statement that single ECMWF runs are archived since March 2024 does not hold. The closest honest substitute, as section 2.6 already allows, is: **archived deterministic ECMWF forecast for days 1–7 (Previous Runs API) plus ESP for days 8–90**, labelled as such. Nothing honest is available for 2023, so a 2023 hindcast can only use ESP from day 1.
+  - **To decide with Bora (touches section 2.3):** in the hindcast, days 1–7 have one forecast and no spread. Options are to accept that, or to add spread from the deterministic forecast's past errors.
+  - **Going forward:** the ensemble, EC46 and SEAS5 forecasts can be saved every day from now on, so that the Replay page and later evaluations have true archived ensembles. Collector to be written in M4.
 
