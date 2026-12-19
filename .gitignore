@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Data: raw files stay local except small CSVs (see data/README.md)
+data/raw/**
+!data/raw/**/
+!data/raw/**/*.csv
+!data/raw/**/*.md
+!data/raw/**/.gitkeep
+data/interim/**
+!data/interim/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+
+# Secrets and editor files
+.env
+.vscode/
+.idea/
+
+# Course material that is not ours to redistribute (keep locally)
+docs/sic_capstone_guide.pdf

@@ -1,0 +1,211 @@
+# Project brief — Istanbul Reservoir Foresight
+
+This file is the permanent project brief. When something here turns out to be wrong or outdated, update this file (and say so) instead of silently working around it.
+
+---
+
+## 1. What we are building
+
+**Istanbul Reservoir Foresight** is a 90-day **probabilistic early-warning forecast** of the total storage of Istanbul's 10 drinking-water reservoirs.
+
+- **Output, every day:**
+  - the median forecast path of total storage (% of capacity) for days 1–90;
+  - an 80% prediction interval;
+  - the **probability that total storage falls below 30%** within the next 30/60/90 days;
+  - scenario answers such as "if consumption drops 10%, how many days do we gain before the threshold?".
+- **Context:** Samsung Innovation Campus (SIC) AI course capstone, SDG 6 (6.4, 6.5) and SDG 13 (13.1). Team: Bora Çağılcı (lead), Baran Öztürk, Hilal Asya Akbaş, Efe Taşdelen.
+- **Why it matters:** total capacity is about 868.7 million m³, but the city used a record 1.17 billion m³ in 2025, so full reservoirs last only about 9 months. Melen and Yeşilçay transfers close the gap. Storage swings hard: it fell below 30% in 2007–08, 2014, 2020–21 and 2023, and again in late 2025. Today the public only sees a backward-looking daily percentage.
+
+## 2. Model design (agreed, do not change without asking)
+
+1. **Water-balance roll-out.** Model the **daily change** in total stored volume, ΔV(t) = V(t+1) − V(t), and roll forward 90 steps: V(t+1) = V(t) + ΔV̂(t). Clip V to [0, capacity]; at 100% the excess spills.
+2. **Learner:** LightGBM regressor for ΔV, using lagged and accumulated features (section 5). Inflow from rain is the hard, unmeasured term; consumption and transfers enter as explicit inputs so scenarios can change them.
+3. **Rainfall scenarios** turn one model into a distribution:
+   - days 0–16: ECMWF ensemble members;
+   - days 16–46: ECMWF extended range (EC46);
+   - days 46–90: ESP, i.e. the observed weather of each historical year (2000–last year) from the same calendar date;
+   - optionally reweight ESP years with SEAS5.
+
+   Each scenario gives one storage path. From the paths compute the median, the 10th and 90th percentiles, and P(below 30%).
+4. **Consumption and transfer scenarios:** by default use last year's same-period profile (or a seasonal climatology); the user can apply ± % adjustments.
+5. **Baselines that must be beaten:** persistence (no change), day-of-year climatology of the change, SARIMAX (with exogenous rainfall), and optionally Extra Trees (strongest model in Badem et al. 2024).
+6. **Honest evaluation:**
+   - chronological splits only: train 2000–2021, validate 2022–2023, test 2024–present;
+   - in the test period, drive the model with the weather forecasts **as issued on each day** (archived forecasts), never with observed future rainfall;
+   - if archived ensemble forecasts are not available for some period, say so clearly and use the closest honest substitute (e.g. archived deterministic forecast plus ESP), labelled as such.
+7. **Metrics:**
+   - MAE and RMSE of the median at 30/60/90 days;
+   - CRPS;
+   - coverage and width of the 80% interval;
+   - threshold warning: a binary event "storage < 30% within H days" → confusion matrix, precision/recall, ROC/AUC, reliability (calibration) diagram, Brier score, and **lead time in days** (the headline number).
+
+   The question to answer: **how many days earlier could we have warned in 2023 and in 2025?**
+8. **Explainability:** SHAP on the LightGBM model, summary and per-forecast attributions.
+9. **App:** Streamlit, hosted on Hugging Face Spaces, with three pages:
+   - Today: current level, 90-day fan chart, threshold probability, "days of water left";
+   - Scenario: consumption −20%…+10%, Melen transfer and rainfall multiplier sliders → days gained;
+   - Replay: pick a past date and show the forecast made then next to what actually happened.
+
+   Daily update via a collector (see 4.3).
+
+## 3. What already exists (prior work, in `docs/`)
+
+| File | What it is |
+|---|---|
+| `docs/proposal.docx` | Idea proposal (English) |
+| `docs/project_report.pdf` | Full Turkish project report ("Baraj Bekçisi"). The design above follows it, with later corrections |
+| `docs/sic_capstone_guide.pdf` | (Local only, not in git: course material.) SIC course capstone guide: steps, the expected 5-minute demo flow (Problem → Data → Model → Live demo → Impact and limits) |
+| `docs/literature_data_technology_FINAL.docx` | **Submitted** assignment 1: Literature Review, Data Research (with EDA results) and Technology Review. Treat its numbers as already-published facts that the code must reproduce |
+| `docs/assignment2_data_prep_model_exploration.docx` | **Next assignment** (see section 7) |
+
+Findings already established in assignment 1 (the code should reproduce them):
+- **Daily occupancy data:** 23 Oct 2000 – 19 Feb 2024, 8,520 days, 10 dams.
+  - Capacity-weighted total: mean 64.8%, SD 22.6; minimum 9.2% (5 Nov 2007); maximum 99.8% (15 Apr 2003).
+  - Correlation of today's total with the total 30/60/90 days later: 0.92 / 0.75 / 0.54. Mean absolute change over those horizons: 6.9 / 12.7 / 17.8 points.
+  - Seasonal cycle peaks around 13 April (82.6%) and is lowest around 23 October (46.9%).
+  - Below-30% spells: 26 Jul 2007 – 17 Feb 2008; 15 Jul – 23 Dec 2008; 2014 (to 29 Oct); 2 Nov 2020 – 17 Jan 2021; and 23 Jan – 5 Feb 2023 plus 29 Aug – 29 Nov 2023.
+- **Climate (ERA5):** precipitation exceeds ET0 only from October to March. Water-year rainfall ranges from −46% to +35% of the mean. Rainfall at the two grid points correlates at r = 0.78 daily. ERA5 vs. dam rain gauges: daily r ≈ 0.67, monthly r ≈ 0.85; −5% bias on the European side, +7% on the Anatolian side.
+- **Rainfall link:** 30- and 90-day accumulated rain correlates only weakly with the next 30 days' storage change (r ≈ 0.23–0.31); the link is stronger when storage is below 50%.
+- **Consumption, 2011–2024:** mean 2.74 million m³/day, growing about 64,000 m³/day per year. Correlation with temperature is r ≈ 0.82 within a year (detrended). Transfers covered the equivalent of 19–67% of annual consumption.
+
+## 4. Data: sources, how to get them, known problems
+
+**Important access constraint:** İBB and İSKİ websites (and possibly e-Devlet) block or time out for non-Turkish IPs. Every collector must therefore:
+(a) work from a Turkish IP (a teammate's machine or a Turkish VPN);
+(b) save the **raw response** (HTML/JSON/XLSX) under `data/raw/` with a timestamp before parsing;
+(c) support a "manual drop" mode, where a person places downloaded files in `data/raw/...` and the parser picks them up.
+
+Never fabricate or interpolate values silently. Every row in processed data carries a `source` column (`ibb_file`, `iski_web`, `edevlet`, `news`, `derived`, `interpolated`).
+
+### 4.1 Historical (have it, or teammates can download it once from data.ibb.gov.tr)
+
+| # | Dataset (İBB Open Data Portal) | Content | Known issues |
+|---|---|---|---|
+| 1 | İstanbul Barajları Günlük Doluluk Oranları | Daily occupancy per dam, 23 Oct 2000 – 19 Feb 2024 (XLSX) | Values are 0–1 fractions, **except 1 Apr – 8 Aug 2023 (130 rows), which are 0–100 with day-first text dates**. **25 Dec 2007 is corrupted** (every dam jumps up to 87 points for one day) → interpolate and flag. Alibey has true zeros (210 days, 2000–2008) and Pabuçdere one (31 Dec 2013); these are plausible, keep them |
+| 2 | İstanbul Barajları Maksimum Biriktirme Hacimleri | Capacity per dam (XLSX) | Sums to 868,683,000 m³. **Caution:** the 2026 e-Devlet listing shows different capacities for some dams (e.g. Ömerli 244.54, Terkos 195.97, Büyükçekmece 129.89, Darlık 102.46 million m³). Capacities may have been re-surveyed. Store capacity **per period** and never mix percentages computed against different capacities without converting through m³ |
+| 3 | İstanbul Geneli Baraj Doluluk Oranları | Official city total, 1 Jan 2005 – 7 Apr 2021, % and million m³ (CSV) | Two duplicated dates; on 19 Apr 2020, 70.03% is correct (80.79% is wrong). Use only for cross-checking the computed total (r > 0.999, MAE 0.01 points) |
+| 4 | İstanbul Barajlarında Yağış ve Günlük Tüketim Verileri | Daily rain per dam (mm) and city consumption (m³/day), 1 Jan 2011 – 18 Feb 2024 (XLSX) | — |
+| 5 | Melen ve Yeşilçay Regülatörlerinden Alınan Su Miktarları | Annual totals 2014–2020 plus Jan–Jun 2021 (CSV); monthly Jul 2021 – Dec 2023 in two XLSX files | Mixed granularity; build a monthly series and flag annual-to-monthly disaggregation as `derived` |
+
+- **Independent mirror of file 1** (useful for checking, or if a file is missing): GitHub `fatihki/SSReliabilityClaytonMWD`, `data/AllDams.rda` (read with `pyreadr`). It gave identical statistics.
+- **Dam names** (ASCII column names may appear: Omerli, Darlik, Elmali, Terkos, Alibey, Buyukcekmece, Sazlidere, Kazandere, Pabucdere, Istrancalar):
+  - Anatolian side: Ömerli, Darlık, Elmalı;
+  - European side: Terkos, Alibey, Büyükçekmece, Sazlıdere, Kazandere, Pabuçdere, Istrancalar.
+- **Capacities from file 2** (million m³): Ömerli 235.371, Darlık 107.500, Elmalı 9.600, Terkos 162.241, Alibey 34.143, Büyükçekmece 148.943, Sazlıdere 88.730, Kazandere 17.424, Pabuçdere 58.500, Istrancalar 6.231.
+
+### 4.2 The gap: 20 Feb 2024 → today (we must collect it ourselves)
+
+İBB has **not** provided data after Feb 2024 (a request was sent; assume no answer). Build a backfill pipeline. Try the sources in this order, and **verify each one actually works before relying on it**:
+
+1. **e-Devlet: "İstanbul Su ve Kanalizasyon İdaresi – Baraj Doluluk Oranları"** (`https://www.turkiye.gov.tr/istanbul-su-ve-kanalizasyon-idaresi-baraj-doluluk-oranlari`). It returns, for a chosen date, the general occupancy and a per-dam table (capacity, %). First check whether it can be queried for past dates without login, and how (form POST? query string?). If yes, it is the best backfill source. Be polite: about 1 request every 2–3 seconds, cache everything.
+2. **İSKİ website** (`iski.istanbul`, dam-occupancy page): current per-dam occupancy, daily consumption, and "same date in previous years" tables. Check whether past dates are queryable. At minimum, use it for the daily forward collector.
+3. **News archives** (Milliyet, Hürriyet, NTV, Türkiye Gazetesi, AA). They publish İSKİ's daily table, often with per-dam values, "14-day change" and "same date in previous years". Use only to fill remaining gaps, flagged `news`. Parse conservatively, and cross-check against neighbouring days (daily change rarely exceeds ±1 point except after big storms; the record is about +10 points).
+4. **Daily consumption** after Feb 2024 appears in İSKİ's bulletin and news text ("günlük su tüketimi 3 milyon 192 bin metreküp"). Collect it alongside occupancy whenever it is available.
+5. **Transfers** after 2023: monthly figures from İSKİ statistics or annual reports if published; otherwise treat transfers as a scenario input and say so.
+
+Deliverable: `data/processed/storage_daily.parquet`, covering 2000-10-23 → yesterday with no silent gaps. It has a per-dam %, a capacity-weighted total in % and m³, and `source`/`flag` columns. Also write a coverage report showing how many days come from each source and the remaining gaps.
+
+### 4.3 Weather (Open-Meteo, free, no key, no IP restriction)
+
+- **Historical** (ERA5 / ERA5-Land): Historical Weather API, daily. Variables: precipitation_sum, rain_sum, snowfall_sum, temperature_2m_mean/max/min, et0_fao_evapotranspiration. Two points:
+  - European side: request 41.35, 28.55 → grid 41.30N 28.54E;
+  - Anatolian side: request 41.07, 29.37 → grid 41.09N 29.31E.
+
+  CSVs for 2000-01-01 → 2026-11-20 are already in `data/raw/open_meteo/` (`om_europe.csv`, `om_anatolia.csv`; the first 3 lines are metadata, so use `skiprows=3`). Write a fetcher that extends them.
+  - Consider adding points nearer each dam's catchment later.
+  - Bias-correct ERA5 against the dam gauges (file 4) **per side**.
+- **Forecasts:**
+  - Ensemble API (ECMWF IFS ensemble, about 15 days);
+  - Seasonal / EC46 and SEAS5 products;
+  - Historical Forecast API and Previous Runs API (archived forecasts).
+
+  **Check the actual archive start dates and which members are archived before designing the hindcast.** Write down what you find in this file (section 9).
+
+## 5. Feature engineering (starting set; refine with evidence)
+
+| Group | Features |
+|---|---|
+| State | Total storage % and m³, per-side storage, distance to capacity (spill potential), storage below 50% indicator |
+| Rain | Accumulated rain 1/3/7/14/30/60/90 days per side, wet-day counts, days since last ≥ 10 mm day, snow |
+| Evaporation and heat | ET0 1/7/30-day sums, temperature mean and 7-day mean |
+| Water balance proxy | Accumulated (P − ET0) over 30/90 days per side |
+| Demand | Consumption (lag 1, 7-day mean), with temperature interaction |
+| Transfers | Monthly transfer, Melen share |
+| Calendar | Day-of-year sine/cosine, month, holiday flags (Bayram) |
+
+- **Target:** ΔV in m³/day, or in percentage points. Start with points, document the choice.
+- **Leakage rule:** every feature at day t uses only information known at the end of day t. Add a unit test for this.
+- **Scaling:** LightGBM does not need scaling; SARIMAX and any linear baseline do. Keep transformations in a scikit-learn `Pipeline` or explicit functions with tests.
+
+## 6. Engineering conventions
+
+- **Environment:** Python 3.11+, managed with `uv` (or venv + `requirements.txt`). Bora runs Ubuntu 24.04.
+- **Libraries:** pandas, numpy, pyarrow, requests, beautifulsoup4/lxml, playwright (only if a site needs JavaScript), lightgbm, scikit-learn, statsmodels, shap, properscoring (CRPS), matplotlib, streamlit, pytest, pyreadr, openpyxl.
+- **Repository layout:**
+  ```
+  README.md
+  pyproject.toml
+  docs/
+  data/raw/{ibb,iski,edevlet,news,open_meteo}/
+  data/interim/
+  data/processed/
+  src/reservoir/
+    config.py      # dams, capacities by period, coordinates, paths
+    collect/       # one module per source; raw saved first
+    clean/         # parsing, unit fixes, flags
+    features.py
+    models/        # baselines.py, lgbm.py
+    scenarios.py   # ensemble, EC46, ESP
+    rollout.py     # water-balance roll-out
+    evaluate.py    # metrics, hindcast, warning stats
+    explain.py     # SHAP
+    plots.py
+  app/streamlit_app.py
+  notebooks/       # EDA and report figures only; logic lives in src/
+  reports/figures/
+  reports/tables/
+  tests/
+  ```
+- **Style:** type hints, short docstrings, no hidden global state, seeds fixed, config in one place. Small, reviewable steps: propose a plan, then implement one module, run it, show the output, commit.
+- **Git:** small commits with clear messages; never commit large raw data dumps or secrets. Add `data/raw/` to `.gitignore` except small CSVs, and keep a `data/README.md` describing how to rebuild everything.
+- **Verification:** after each data step, print row counts, date ranges, missing-day counts and a few sanity statistics, and compare them with section 3. Tell Bora when something does not match.
+- **Honesty rules:**
+  - never invent data, URLs, API parameters or results;
+  - when unsure whether an endpoint or archive exists, test it, and report what you found;
+  - if a test or step fails, say so plainly.
+
+## 7. Next assignment (do this after the pipeline and a first model exist)
+
+`docs/assignment2_data_prep_model_exploration.docx` asks for a report with these sections. The code must produce evidence for each section (figures in `reports/figures/`, tables in `reports/tables/`, short code snippets):
+
+| Section | What the report needs |
+|---|---|
+| **Data Preparation / Feature Engineering** | |
+| 1. Overview | Role of data preparation in the project |
+| 2. Data Collection | Every source in section 4, how it was collected, the post-2024 backfill and coverage report |
+| 3. Data Cleaning | Unit fixes, the 2023 percent rows, the 25 Dec 2007 row, duplicates, gaps, outlier rules, flags |
+| 4. EDA | Figures: total storage series with 30% line, seasonal cycle, daily-change distribution, autocorrelation, rain vs. storage change, consumption seasonality and trend; key insights |
+| 5. Feature Engineering | Each feature group with its rationale (section 5) and feature-importance evidence |
+| 6. Data Transformation | Scaling and encoding (cyclical dates, none for trees, standardisation for SARIMAX), with code snippets |
+| **Model Exploration** | |
+| 1. Model Selection | LightGBM vs. baselines, strengths and weaknesses |
+| 2. Model Training | Hyperparameters, time-series cross-validation (expanding window, e.g. `TimeSeriesSplit` with a gap), early stopping on the 2022–2023 validation period, tuning method |
+| 3. Model Evaluation | MAE/RMSE per horizon vs. baselines, CRPS, interval coverage, **confusion matrix and ROC for the "below 30% within H days" warning**, reliability diagram, 2023/2025 case studies, SHAP plots |
+| 4. Code Implementation | Commented snippets of the key steps |
+
+The report is drafted as a `.docx` with python-docx or docx-js, in academic English, citing the same sources as assignment 1.
+
+## 8. Working agreement
+
+- Decisions are explained briefly, with the trade-off, in plain language.
+- Changes to section 2, deleting data and large refactors are agreed with the team lead (Bora) first.
+- At the end of a work session, section 9 (status log) is updated with what was done, what is blocked and the next step.
+
+## 9. Status log (keep updated)
+
+- 2026-12: Project brief created. Assignment 1 submitted. Historical İBB files and Open-Meteo CSVs available. Next: repo scaffold → historical data pipeline → post-2024 backfill investigation → baselines → LightGBM roll-out → hindcast → assignment 2.
+- 2026-12-19: **M1 done (scaffold and environment).** Git repository created on top of the team's GitHub history (`edasaruhan/SIC_AI_20_Capstone_Group_5`, branch `main`); `pyproject.toml` with `uv` (core dependencies only: numpy, pandas, pyarrow, openpyxl, requests, pytest; the modelling and app libraries are added in the milestone that first needs them); layout from section 6; `src/reservoir/config.py`; 4 smoke tests pass. Only CSV files under `data/raw/` are tracked, so the İBB XLSX files must be dropped in once per machine.
+  - **Blocked:** the GitHub account `CagilciBora` has read-only access to the team repository, so nothing is pushed yet.
+  - **Findings from the first read of the raw files (to handle in M2):** a plain day-of-year mean puts the seasonal low on day 366 (44.6%, five leap years only), not on 23 October (46.9%), so the method used in assignment 1 must be identified; the capacity file spells `Papuçdere`; the rain file uses `Darlik`, `B.çekmece`, `ıstırancalar`, a different dam order and one empty column; 21 daily consumption values exactly repeat an earlier value; the official total has two missing days (2020-06-05, 2020-07-31) and two duplicated dates; the two Open-Meteo CSVs have different column orders and end on 2026-11-20.
+  - **Open design question (do not act without asking):** consumption exists only for 2011 – Feb 2024 and monthly transfers only from Jul 2021, so the model sees little of either in the 2000–2021 training period. Check in M5–M6 whether the learned response to consumption and transfer scenarios is credible.
+  - **Next:** M2, the historical data pipeline reproducing section 3.
