@@ -21,8 +21,15 @@ def _inputs():
 
 
 def test_days_since_counts_from_last_event():
-    event = pd.Series([False, True, False, False, True, False])
+    event = np.array([False, True, False, False, True, False])
     assert features._days_since(event, cap=3).tolist() == [3, 0, 1, 2, 0, 1]
+
+
+def test_rolling_matches_pandas_and_handles_many_paths():
+    values = np.random.default_rng(1).uniform(0, 20, (3, 40))
+    ours = features._rolling(values, 7)
+    theirs = pd.DataFrame(values.T).rolling(7).sum().to_numpy().T
+    np.testing.assert_allclose(ours, theirs, equal_nan=True)
 
 
 def test_bayram_days_match_known_holidays():

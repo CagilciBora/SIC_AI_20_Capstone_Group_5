@@ -42,39 +42,61 @@ SCENARIO_INPUTS = ("transfer_mm3_day", "melen_share")
 OBSERVED_SOURCES = ("ibb_file", "iski_web", "edevlet", "news", "third_party")
 
 
-def _days_since(event: pd.Series, cap: int) -> pd.Series:
-    """Days since the last True in `event` (0 on the day itself), capped."""
-    position = pd.Series(np.arange(len(event)), index=event.index, dtype=float)
-    last = position.where(event).ffill()
-    return (position - last).clip(upper=cap).fillna(cap)
+def _rolling(values: np.ndarray, window: int, how: str = "sum") -> np.ndarray:
+    """Trailing-window sum or mean along the last axis; NaN until the window is full."""
+    out = np.full(values.shape, np.nan)
+    if values.shape[-1] >= window:
+        windows = np.lib.stride_tricks.sliding_window_view(values, window, axis=-1)
+        out[..., window - 1 :] = windows.sum(axis=-1) if how == "sum" else windows.mean(axis=-1)
+    return out
+
+
+def _days_since(event: np.ndarray, cap: int) -> np.ndarray:
+    """Days since the last True along the last axis (0 on the day itself), capped."""
+    position = np.broadcast_to(np.arange(event.shape[-1]), event.shape)
+    last = np.maximum.accumulate(np.where(event, position, -1), axis=-1)
+    return np.where(last < 0, cap, np.minimum(position - last, cap)).astype(float)
+
+
+def weather_feature_arrays(weather: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Rain, snow, evaporation, temperature and water-balance features per side.
+
+    `weather` maps the weather column names to arrays whose last axis is time,
+    so one call handles a single series (days,) or many scenarios (paths, days).
+    Accumulations need a full window: the first 89 days come out missing.
+    """
+    out: dict[str, np.ndarray] = {}
+    for side in SIDES:
+        rain = np.asarray(weather[f"precip_mm_{side}"], dtype=float)
+        et0 = np.asarray(weather[f"et0_mm_{side}"], dtype=float)
+        tmean = np.asarray(weather[f"tmean_c_{side}"], dtype=float)
+        snow = np.asarray(weather[f"snow_cm_{side}"], dtype=float)
+        for n in RAIN_WINDOWS:
+            out[f"rain_{n}d_{side}"] = _rolling(rain, n)
+        out[f"wet_days_30d_{side}"] = _rolling((rain >= WET_DAY_MM).astype(float), 30)
+        # Capped at 90 days, so a 90-day history is enough to compute it exactly.
+        since = _days_since(rain >= HEAVY_DAY_MM, DAYS_SINCE_CAP)
+        since[..., : DAYS_SINCE_CAP - 1] = np.nan
+        out[f"days_since_10mm_{side}"] = since
+        out[f"snow_7d_{side}"] = _rolling(snow, 7)
+        for n in ET0_WINDOWS:
+            out[f"et0_{n}d_{side}"] = _rolling(et0, n)
+        out[f"tmean_{side}"] = tmean
+        out[f"tmean_7d_{side}"] = _rolling(tmean, 7, "mean")
+        for n in BALANCE_WINDOWS:
+            out[f"rain_minus_et0_{n}d_{side}"] = _rolling(rain - et0, n)
+    return out
+
+
+WEATHER_INPUTS = tuple(
+    f"{name}_{side}" for side in SIDES for name in ("precip_mm", "et0_mm", "tmean_c", "snow_cm")
+)
 
 
 def weather_features(weather: pd.DataFrame) -> pd.DataFrame:
-    """Rain, snow, evaporation, temperature and water-balance features per side.
-
-    Accumulations need a full window, so the first 89 days of any weather frame
-    have missing 90-day values.
-    """
-    out: dict[str, pd.Series] = {}
-    for side in SIDES:
-        rain = weather[f"precip_mm_{side}"]
-        et0 = weather[f"et0_mm_{side}"]
-        tmean = weather[f"tmean_c_{side}"]
-        for n in RAIN_WINDOWS:
-            out[f"rain_{n}d_{side}"] = rain.rolling(n, min_periods=n).sum()
-        out[f"wet_days_30d_{side}"] = (rain >= WET_DAY_MM).rolling(30, min_periods=30).sum()
-        # Capped at 90 days, so a 90-day history is enough to compute it exactly.
-        since = _days_since(rain >= HEAVY_DAY_MM, DAYS_SINCE_CAP)
-        since.iloc[: DAYS_SINCE_CAP - 1] = np.nan
-        out[f"days_since_10mm_{side}"] = since
-        out[f"snow_7d_{side}"] = weather[f"snow_cm_{side}"].rolling(7, min_periods=7).sum()
-        for n in ET0_WINDOWS:
-            out[f"et0_{n}d_{side}"] = et0.rolling(n, min_periods=n).sum()
-        out[f"tmean_{side}"] = tmean
-        out[f"tmean_7d_{side}"] = tmean.rolling(7, min_periods=7).mean()
-        for n in BALANCE_WINDOWS:
-            out[f"rain_minus_et0_{n}d_{side}"] = (rain - et0).rolling(n, min_periods=n).sum()
-    return pd.DataFrame(out, index=weather.index)
+    """The weather features of an observed daily weather table."""
+    arrays = weather_feature_arrays({c: weather[c].to_numpy() for c in WEATHER_INPUTS})
+    return pd.DataFrame(arrays, index=weather.index)
 
 
 def demand_features(consumption_m3: pd.Series, index: pd.DatetimeIndex) -> pd.DataFrame:

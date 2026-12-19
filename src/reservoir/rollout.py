@@ -18,3 +18,25 @@ def roll_forward(start_pct: float, changes: np.ndarray) -> np.ndarray:
         level = min(100.0, max(0.0, level + change))
         path[i] = level
     return path
+
+
+def roll_model(model, start_pct: np.ndarray, drivers: np.ndarray, state_fn) -> np.ndarray:
+    """Roll a one-day-change model forward along many paths at once.
+
+    model     -- anything with `predict(X)` returning the change in percentage points
+    start_pct -- starting level of each path, shape (paths,)
+    drivers   -- storage-independent features, shape (paths, days, driver columns);
+                 slice [:, k, :] belongs to the day on which step k starts
+    state_fn  -- turns an array of levels into the state feature columns,
+                 shape (paths, state columns)
+
+    The model must have been trained on columns ordered as state columns first,
+    then driver columns. Returns the levels after each step, shape (paths, days).
+    """
+    level = np.asarray(start_pct, dtype=float).copy()
+    paths = np.empty(drivers.shape[:2])
+    for k in range(drivers.shape[1]):
+        X = np.hstack([state_fn(level), drivers[:, k, :]])
+        level = np.clip(level + model.predict(X), 0.0, 100.0)
+        paths[:, k] = level
+    return paths

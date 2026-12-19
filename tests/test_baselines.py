@@ -29,3 +29,9 @@ def test_path_errors_respects_last_target():
     assert (errors["origin"] + pd.to_timedelta(errors["horizon"], unit="D")).max() <= pd.Timestamp("2022-06-30")
     summary = evaluate.summarise(errors)
     assert (summary["bias"] > 0).all()  # the level falls, so "no change" is too high
+
+
+def test_crps_of_one_member_is_the_absolute_error():
+    assert evaluate.crps_ensemble(np.array([42.0]), 40.0) == 2.0
+    # Two members at 0 and 2, outcome 1: mean distance 1, mean pair distance 1.
+    assert evaluate.crps_ensemble(np.array([0.0, 2.0]), 1.0) == 0.5
