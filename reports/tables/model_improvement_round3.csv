@@ -1,0 +1,6 @@
+,mae_observed_weather,mae_observed_weather,mae_observed_weather,bias_observed_weather,bias_observed_weather,bias_observed_weather,mae_esp,mae_esp,mae_esp,bias_esp,bias_esp,bias_esp,crps_esp,crps_esp,crps_esp
+horizon,30,60,90,30,60,90,30,60,90,30,60,90,30,60,90
+variant,,,,,,,,,,,,,,,
+rain can only raise the level (no recent changes),2.27,3.47,4.36,0.18,0.37,0.63,3.46,5.98,7.94,-0.75,-0.59,-0.03,2.55,4.27,5.73
+recent changes + monotone + Istranca and eastern points,2.04,3.12,4.05,0.52,1.09,1.64,3.38,5.75,7.76,-0.53,-0.13,0.63,2.46,4.09,5.53
+recent changes + Istranca and eastern weather points,2.11,3.38,4.71,0.57,1.37,2.16,3.35,5.83,7.96,-0.51,-0.06,0.76,2.48,4.23,5.82
