@@ -1,0 +1,13 @@
+horizon,model,n,mae,rmse,bias
+30,Persistence,700,7.36,9.56,0.313
+60,Persistence,670,12.297,14.44,2.769
+90,Persistence,640,16.121,18.369,5.937
+30,Day-of-year climatology,700,4.917,7.383,-0.226
+60,Day-of-year climatology,670,8.031,10.932,0.991
+90,Day-of-year climatology,640,10.825,14.239,2.523
+30,"SARIMAX, calendar only",700,4.489,6.699,-0.278
+60,"SARIMAX, calendar only",670,7.572,9.832,0.947
+90,"SARIMAX, calendar only",640,10.359,13.062,2.525
+30,"SARIMAX, observed rain (upper bound)",700,3.086,4.811,0.02
+60,"SARIMAX, observed rain (upper bound)",670,4.979,6.262,1.116
+90,"SARIMAX, observed rain (upper bound)",640,6.688,7.99,2.231
