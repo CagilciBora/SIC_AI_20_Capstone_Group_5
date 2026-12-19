@@ -269,4 +269,14 @@ The report is drafted as a `.docx` with python-docx or docx-js, in academic Engl
     - the Wayback download is unfinished (the archive answers slowly and often with HTTP 503); re-running `uv run python -m reservoir.collect.wayback` resumes it and can only add observed days;
     - unused options for the remaining gaps: BirGün's "same date in previous years" table (whole percentages) and its chart images of the last 14 days (no printed values; would need pixel measurement, about ±0.3 points).
   - **For the model:** train and score on observed days; treat `interpolated` days as filled, not measured. More than a third of the post-2024 days are interpolated, so daily changes in the test period are smoother than reality.
+- 2026-12-19 (night): **Decisions by Bora.**
+  1. Assignment 2 states the assignment 1 correction openly (the rainfall trend and Insight 3 were artefacts of the product switch in the weather files), in the data cleaning section.
+  2. The hindcast accepts **no forecast spread in days 1–7** for now (one archived deterministic forecast, then ESP for days 8–90); revisit after the first hindcast.
+  3. Save the forecasts issued each day from now on.
+  4. A `third_party` source label exists for sites that republish official figures.
+- 2026-12-19 (night): **M4 done.**
+  - `uv run python -m reservoir.collect.forecasts` saves today's ECMWF ensemble (51 members, 16 days), EC46 (51 members, 46 days), SEAS5 (51 members, first 92 days) and the deterministic run for both points to `data/raw/open_meteo/forecasts/<issue date>/` (tracked in git, about 0.3 MB per day). **It must run every day**; a missed day cannot be recovered. First archive day: 2026-12-19.
+  - `uv run python -m reservoir.collect.previous_runs` downloads the archived deterministic ECMWF forecasts at 1–7 days lead (`ecmwf_ifs025`, 0.25° grid 41.25/28.5 and 41.0/29.25, the same grid as ERA5). `reservoir.clean.forecast_archive` turns them into `data/processed/forecast_archive_daily.parquet` (date, side, lead_days, precip_mm, tmean_c, et0_mm). **Complete days start on 7 Mar 2024** (lead 1) to 14 Mar 2024 (lead 7); about 1,010 days per lead.
+  - **Forecast skill against ERA5** (`reports/tables/forecast_archive_vs_era5.csv`): daily rainfall correlation falls from 0.86/0.81 (European/Anatolian) at 1 day to 0.69/0.68 at 4 days and 0.25/0.33 at 7 days; total rainfall is within about ±12% of ERA5 at every lead; temperature correlation stays above 0.97; ET0 differs by −6% (European) and +3 to +10% (Anatolian). So beyond about five days the deterministic rainfall forecast carries little information, which supports switching to ESP after day 7.
+  - Per-side bias correction of ERA5 against the gauges is left to M5, where the features are built (scale factors from 2011–2023: pure ERA5 is 15–18% dry on the European side and 8–9% dry on the Anatolian side).
 

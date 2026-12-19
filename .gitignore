@@ -15,6 +15,8 @@ data/raw/**
 !data/raw/iski/**/*.json
 !data/raw/iski/**/*.html
 !data/raw/third_party/**/*.json
+# Forecasts as issued are not archived anywhere else
+!data/raw/open_meteo/forecasts/**/*.json
 data/interim/**
 !data/interim/.gitkeep
 data/processed/**
