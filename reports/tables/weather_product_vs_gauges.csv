@@ -1,0 +1,9 @@
+side,product,years,daily_r,monthly_r,product_mm_per_year,gauge_mm_per_year,bias_pct
+european,assignment 1 files,2011-2016,0.68,0.92,658.27,799.91,-17.71
+european,assignment 1 files,2017-2023,0.66,0.85,850.61,798.71,6.5
+european,pure ERA5,2011-2016,0.68,0.92,658.27,799.91,-17.71
+european,pure ERA5,2017-2023,0.67,0.88,681.19,798.71,-14.71
+anatolian,assignment 1 files,2011-2016,0.67,0.88,649.93,709.59,-8.41
+anatolian,assignment 1 files,2017-2023,0.65,0.81,934.27,789.01,18.41
+anatolian,pure ERA5,2011-2016,0.67,0.88,649.93,709.59,-8.41
+anatolian,pure ERA5,2017-2023,0.61,0.81,718.46,789.01,-8.94

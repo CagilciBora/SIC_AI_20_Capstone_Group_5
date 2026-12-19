@@ -24,7 +24,8 @@ class Historical:
     official: pd.DataFrame
     rain_consumption: pd.DataFrame
     transfers: pd.DataFrame
-    weather: pd.DataFrame
+    weather: pd.DataFrame  # the files used in assignment 1 (default mix)
+    weather_era5: pd.DataFrame  # pure ERA5, used for modelling
 
 
 def load_historical() -> Historical:
@@ -34,7 +35,8 @@ def load_historical() -> Historical:
         official=ibb.load_official_total(),
         rain_consumption=ibb.load_rain_consumption(),
         transfers=ibb.load_transfers(),
-        weather=weather.load_weather(),
+        weather=weather.load_weather(product="original"),
+        weather_era5=weather.load_weather(product="era5"),
     )
 
 
@@ -160,7 +162,8 @@ def write_outputs(h: Historical, table: pd.DataFrame) -> list[str]:
         ("storage_daily", h.storage),
         ("rain_consumption_daily", h.rain_consumption),
         ("transfers_monthly", h.transfers),
-        ("weather_daily", h.weather),
+        ("weather_daily", h.weather_era5),
+        ("weather_assignment1_daily", h.weather),
     ):
         path = config.PROCESSED / f"{name}.parquet"
         frame.to_parquet(path)

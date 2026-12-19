@@ -50,12 +50,40 @@ def load_grid_metadata(path: Path) -> dict:
     }
 
 
-def load_weather(raw_dir: Path = config.RAW_OPEN_METEO) -> pd.DataFrame:
-    """Both sides in one table: columns `<variable>_<side>`, e.g. `precip_mm_european`."""
-    frames = [
-        load_point(raw_dir / point.filename).add_suffix(f"_{point.side}")
-        for point in config.WEATHER_POINTS
-    ]
-    out = pd.concat(frames, axis=1, join="outer")
-    out["source"] = "open_meteo"
+def load_point_files(raw_dir: Path, point: config.WeatherPoint) -> pd.DataFrame:
+    """The original file of one point plus every extension file saved after it.
+
+    Extension files are named `<stem>__<first>_<last>.csv`. Where files
+    overlap, the later download wins, because recent reanalysis days are
+    provisional. Days that a download returned empty (not yet available) are
+    dropped.
+    """
+    stem = Path(point.filename).stem
+    frames = [load_point(raw_dir / point.filename)]
+    frames += [load_point(path) for path in sorted(raw_dir.glob(f"{stem}__*.csv"))]
+    combined = pd.concat([frame.dropna(how="all") for frame in frames])
+    return combined[~combined.index.duplicated(keep="last")].sort_index()
+
+
+def load_era5_point(raw_dir: Path, point: config.WeatherPoint) -> pd.DataFrame:
+    """Pure ERA5 for one point from the newest `era5_<side>__*.csv` download."""
+    files = sorted(raw_dir.glob(f"era5_{point.side}__*.csv"))
+    if not files:
+        raise FileNotFoundError(f"No era5_{point.side}__*.csv in {raw_dir}; run reservoir.collect.open_meteo")
+    return load_point(files[-1]).dropna(how="all")
+
+
+def load_weather(raw_dir: Path = config.RAW_OPEN_METEO, product: str = "original") -> pd.DataFrame:
+    """Both sides in one table: columns `<variable>_<side>`, e.g. `precip_mm_european`.
+
+    `product="original"` reads the files used in assignment 1. They are
+    Open-Meteo's default mix: ERA5 until 2016 and the ECMWF IFS 9 km analysis
+    from 2017, which is 20–35% wetter. `product="era5"` reads pure ERA5,
+    which is one consistent product for the whole period and is the one to
+    use for modelling. Only days present for both sides are kept.
+    """
+    loader = {"original": load_point_files, "era5": load_era5_point}[product]
+    frames = [loader(raw_dir, point).add_suffix(f"_{point.side}") for point in config.WEATHER_POINTS]
+    out = pd.concat(frames, axis=1, join="inner").dropna()
+    out["source"] = "open_meteo_era5" if product == "era5" else "open_meteo_default_mix"
     return out

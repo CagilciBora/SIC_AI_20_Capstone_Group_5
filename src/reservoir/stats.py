@@ -194,3 +194,40 @@ def annual_transfers(transfers: pd.DataFrame, consumption: pd.Series) -> pd.Data
     ).dropna()
     out.index.name = "year"
     return out
+
+
+def product_vs_gauges(products: dict[str, pd.DataFrame], rain: pd.DataFrame) -> pd.DataFrame:
+    """Rainfall of each weather product against the dam gauges, before and after 2017.
+
+    2017 is the year in which Open-Meteo's default series changes from ERA5
+    to the ECMWF IFS analysis.
+    """
+    rows = []
+    for side in (config.EUROPEAN, config.ANATOLIAN):
+        gauge = gauge_mean(rain, side)
+        for name, table in products.items():
+            for first, last in (("2011", "2016"), ("2017", "2023")):
+                pair = pd.DataFrame({"model": table[f"precip_mm_{side}"], "gauge": gauge}).dropna().loc[first:last]
+                monthly = pair.resample("MS").sum()
+                yearly = pair.resample("YS").sum().mean()
+                rows.append(
+                    {
+                        "side": side,
+                        "product": name,
+                        "years": f"{first}-{last}",
+                        "daily_r": float(pair["model"].corr(pair["gauge"])),
+                        "monthly_r": float(monthly["model"].corr(monthly["gauge"])),
+                        "product_mm_per_year": float(yearly["model"]),
+                        "gauge_mm_per_year": float(yearly["gauge"]),
+                        "bias_pct": float((yearly["model"] / yearly["gauge"] - 1) * 100),
+                    }
+                )
+    return pd.DataFrame(rows).set_index(["side", "product", "years"])
+
+
+def annual_precipitation(weather: pd.DataFrame, first_year: int = 2000, last_year: int = 2025) -> pd.Series:
+    """Calendar-year precipitation (mm), mean of the two points."""
+    precip = two_point_mean(weather, "precip_mm").loc[str(first_year) : str(last_year)]
+    yearly = precip.resample("YS").sum()
+    yearly.index = yearly.index.year
+    return yearly
