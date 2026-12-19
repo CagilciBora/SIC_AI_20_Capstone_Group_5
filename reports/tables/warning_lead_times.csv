@@ -15,8 +15,8 @@ crossing,horizon,forecasts_in_window,lead_days,first_alarm_days,period,model
 2024-11-08,60,25,21,29,test 2024-2026,LightGBM roll-out
 2024-11-08,90,39,21,32,test 2024-2026,LightGBM roll-out
 2025-09-27,30,12,11,11,test 2024-2026,LightGBM roll-out
-2025-09-27,60,24,28,30,test 2024-2026,LightGBM roll-out
-2025-09-27,90,36,40,40,test 2024-2026,LightGBM roll-out
+2025-09-27,60,24,28,28,test 2024-2026,LightGBM roll-out
+2025-09-27,90,36,38,38,test 2024-2026,LightGBM roll-out
 2024-11-08,30,14,9,9,test 2024-2026,Historical-change ensemble
 2024-11-08,60,25,25,25,test 2024-2026,Historical-change ensemble
 2024-11-08,90,39,38,38,test 2024-2026,Historical-change ensemble
