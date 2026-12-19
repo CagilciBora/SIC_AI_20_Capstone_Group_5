@@ -72,4 +72,4 @@ Observed: 553 days. Interpolated (gaps of at most 7 days): 389 days. Missing: 91
 | haberturk/3844349.html | expected one city total tied to the day, found [17.91, 20.0] |
 | haberturk/3866823.html | title does not name the publication day |
 
-İSKİ captures that disagree with each other: 0. İSKİ files that could not be read: 0.
+İSKİ captures that disagree with each other: 25. İSKİ files that could not be read: 0.

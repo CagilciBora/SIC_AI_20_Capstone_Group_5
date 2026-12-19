@@ -13,7 +13,7 @@ from dataclasses import dataclass
 import pandas as pd
 
 from reservoir import config, stats
-from reservoir.clean import backfill, ibb, weather
+from reservoir.clean import backfill, demand, ibb, weather
 
 
 @dataclass(frozen=True)
@@ -249,6 +249,16 @@ def main() -> None:
     storage, report = extend_storage(h)
     storage.to_parquet(config.PROCESSED / "storage_daily.parquet")
     (config.TABLES / "storage_coverage.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    last_day = storage.index.max()
+    iski_observations = demand.load_iski_observations()
+    consumption = demand.build_consumption(h.rain_consumption["consumption_m3"], iski_observations, last_day)
+    consumption.to_parquet(config.PROCESSED / "consumption_daily.parquet")
+    transfers = demand.extend_transfers(h.transfers, iski_observations, last_day)
+    transfers.to_parquet(config.PROCESSED / "transfers_monthly.parquet")
+    recent = consumption[consumption.index > h.rain_consumption.index.max()]
+    how = (recent["source"].fillna("none") + " " + recent["flag"]).str.strip().value_counts().to_dict()
+    print(f"wrote data/processed/consumption_daily.parquet: {len(consumption)} rows to {last_day.date()}; after the İBB file: {how}")
+    print(f"wrote data/processed/transfers_monthly.parquet again, extended to {transfers.index.max().date()}")
     print(f"wrote data/processed/storage_daily.parquet again, extended: {len(storage)} rows to {storage.index.max().date()}")
     print("wrote reports/tables/storage_coverage.md")
     print("\n".join(report[4:7]))

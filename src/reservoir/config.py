@@ -102,6 +102,26 @@ CAPACITY_PERIODS: tuple[CapacityPeriod, ...] = (
             "Istrancalar": 6_231_000,
         },
     ),
+    # İSKİ's own figures. Volume divided by percentage gives 868.6–868.8
+    # million m³ up to 19 Dec 2024 and 867.8–867.9 from 10 Dec 2025, so the
+    # change happened between those dates; the exact day is not known. The
+    # period starts on the first day for which the new total is evidenced.
+    CapacityPeriod(
+        start=date(2025, 12, 10),
+        source="İSKİ dam page (listesi), captured 2026-12-19",
+        m3={
+            "Omerli": 244_540_000,
+            "Darlik": 102_463_000,
+            "Elmali": 9_600_000,
+            "Terkos": 195_974_000,
+            "Alibey": 34_143_000,
+            "Buyukcekmece": 129_892_000,
+            "Sazlidere": 88_730_000,
+            "Kazandere": 21_096_000,
+            "Pabucdere": 35_222_000,
+            "Istrancalar": 6_231_000,
+        },
+    ),
 )
 
 

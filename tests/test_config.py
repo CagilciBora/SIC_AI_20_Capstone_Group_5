@@ -28,3 +28,11 @@ def test_no_capacity_before_the_record_starts():
 def test_paths_point_into_the_repository():
     assert (config.ROOT / "docs/project_brief.md").exists()
     assert config.RAW_IBB.parent == config.RAW
+
+
+def test_capacity_period_changes_with_iski_resurvey():
+    old = config.capacity_on(date(2024, 12, 19))
+    new = config.capacity_on(date(2026, 1, 1))
+    assert old.total_m3 == 868_683_000
+    assert new.total_m3 == 867_891_000
+    assert new.m3["Pabucdere"] < old.m3["Pabucdere"]

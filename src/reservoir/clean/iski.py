@@ -5,7 +5,10 @@ Every raw JSON file becomes rows of one long table of observations:
     date, series, variable, value, endpoint, retrieved, origin
 
 `series` is "total" or a canonical dam name; `variable` is one of `pct`,
-`volume_million_m3`, `capacity_million_m3`, `consumption_million_m3`.
+`volume_million_m3`, `capacity_million_m3`, `consumption_million_m3` (daily),
+`consumption_month_mean_million_m3` (dated on the first day of the month),
+`consumption_year_total_million_m3` and `transfer_year_total_million_m3`
+(dated 1 January; series `melen` or `yesilcay`).
 `retrieved` is when İSKİ served the response and `origin` is `live` or
 `wayback`. Nothing is merged or corrected here.
 """
@@ -22,6 +25,11 @@ from reservoir import config
 from reservoir.clean.ibb import canonical_dam
 
 _DAM_ALIASES = {"BCekmece": "Buyukcekmece"}
+_FOLD_TR = str.maketrans("ıİöÖçÇüÜşŞğĞ", "iIoOcCuUsSgG")
+_MONTHS_TR = {
+    "ocak": 1, "subat": 2, "mart": 3, "nisan": 4, "mayis": 5, "haziran": 6,
+    "temmuz": 7, "agustos": 8, "eylul": 9, "ekim": 10, "kasim": 11, "aralik": 12,
+}  # fmt: skip
 COLUMNS = ["date", "series", "variable", "value", "endpoint", "retrieved", "origin"]
 
 
@@ -31,6 +39,19 @@ def _dam(name: str) -> str:
 
 def _day(text: str) -> pd.Timestamp:
     return pd.to_datetime(text, format="%d.%m.%Y")
+
+
+def _month(text: str) -> pd.Timestamp:
+    """First day of a month written as "Aralık 2025", "01.12.2025" or "01-12-2025"."""
+    if text[0].isdigit():
+        return pd.to_datetime(text.replace("-", "."), format="%d.%m.%Y").replace(day=1)
+    month_name, year = text.split()
+    return pd.Timestamp(int(year), _MONTHS_TR[month_name.translate(_FOLD_TR).lower()], 1)
+
+
+def _year(text: str) -> pd.Timestamp:
+    """1 January of a year written as "2025" or "01.01.2025"."""
+    return pd.Timestamp(int(str(text)[-4:]), 1, 1)
 
 
 def _endpoint_and_dam(filename: str) -> tuple[str, str | None]:
@@ -72,6 +93,19 @@ def parse_response(payload: dict, filename: str) -> list[tuple]:
         elif endpoint == "sonOndortGundekiMevcutSuHacmi":
             add(item["tarih"], dam, "volume_million_m3", item["mevcutSuHacmi"])
             add(item["tarih"], dam, "capacity_million_m3", item["biriktirmeHacmi"])
+        elif endpoint == "sonBirYildaVerilenAylikOrtalamaSu":
+            # "Aralık 2025": mean daily supply of that month, stored on its first day.
+            value = item.get("verilenTemizsuM3", item.get("verilenTemizSuM3"))
+            if value not in (None, ""):
+                rows.append((_month(item["tarih"]), "total", "consumption_month_mean_million_m3", float(value)))
+        elif endpoint == "sonOnyildaVerilenToplamSu":
+            value = item.get("verilenTemizsuM3", item.get("verilenTemizSuM3"))
+            if value not in (None, ""):
+                rows.append((_year(item["tarih"]), "total", "consumption_year_total_million_m3", float(value)))
+        elif endpoint == "melenveYesilcayRegulatorlerindenAlinanSu":
+            for key in ("melen", "yesilcay"):
+                if item.get(key) not in (None, ""):
+                    rows.append((_year(item["tarih"]), key, "transfer_year_total_million_m3", float(item[key])))
     return rows
 
 
