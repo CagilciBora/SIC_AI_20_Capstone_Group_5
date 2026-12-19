@@ -39,7 +39,7 @@ def test_crps_of_one_member_is_the_absolute_error():
 
 def _falling_record():
     days = pd.date_range("2023-01-01", periods=120)
-    return pd.Series(np.linspace(60.0, 0.5, 120), index=days)  # crosses 30% on day 61 (2 March)
+    return pd.Series(np.linspace(60.0, 0.5, 120), index=days)  # 30.0 on 2 March, first below 30% on 3 March
 
 
 def test_warning_table_marks_events_and_unknown_windows():
@@ -55,12 +55,12 @@ def test_warning_table_marks_events_and_unknown_windows():
 def test_lead_time_counts_back_to_the_start_of_the_unbroken_alarm():
     record = _falling_record()
     crossing = evaluate.crossings(record)
-    assert crossing == [pd.Timestamp("2023-03-02")]
-    origins = pd.date_range("2023-01-01", "2023-03-01")
+    assert crossing == [pd.Timestamp("2023-03-03")]
+    origins = pd.date_range("2023-01-01", "2023-03-02")
     # Alarm on from 10 February, except a single quiet day on 20 February.
     probability = np.where(origins >= "2023-02-10", 0.9, 0.1)
     probability[origins == pd.Timestamp("2023-02-20")] = 0.1
     table = pd.DataFrame({"origin": origins, "horizon": 90, "probability": probability})
     lead = evaluate.lead_times(table, record, alarm_at=0.5).iloc[0]
-    assert lead["lead_days"] == 9  # 21 February to 2 March
-    assert lead["first_alarm_days"] == 20  # 10 February to 2 March
+    assert lead["lead_days"] == 10  # 21 February to 3 March
+    assert lead["first_alarm_days"] == 21  # 10 February to 3 March
