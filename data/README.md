@@ -24,6 +24,24 @@ machine.
 
 ## Rebuilding
 
-The rebuild commands are added here as each pipeline step is implemented
-(historical pipeline in milestone 2, backfill in milestone 3, weather in
-milestone 4).
+```bash
+uv run python -m reservoir.clean.build
+```
+
+Parses every historical file in `raw/ibb/` and `raw/open_meteo/` and writes:
+
+| File | Content |
+|---|---|
+| `processed/storage_daily.parquet` | Per-dam occupancy (%), capacity-weighted total (% and m³), `source`, `flag`; 2000-10-23 to 2024-02-19 |
+| `processed/rain_consumption_daily.parquet` | Rain at each dam (mm) and city consumption (m³/day); 2011-01-01 to 2024-02-18 |
+| `processed/transfers_monthly.parquet` | Melen and Yeşilçay transfers (m³); 2014 to 2023 |
+| `processed/weather_daily.parquet` | Open-Meteo daily weather for both sides |
+| `../reports/tables/historical_verification.md` | Every published number from assignment 1 next to the computed value |
+
+Flags used so far: `unit_fixed_pct` (rows stored as 0–100 instead of 0–1),
+`corrupt_row_replaced` (25 Dec 2007, linearly interpolated),
+`annual_total_split_by_days` and `halfyear_total_split_by_days` (transfers
+published only as period totals, spread evenly over the days).
+
+The backfill after 19 Feb 2024 (milestone 3) and the weather fetcher
+(milestone 4) are added here when they exist.

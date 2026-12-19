@@ -208,4 +208,12 @@ The report is drafted as a `.docx` with python-docx or docx-js, in academic Engl
   - **Blocked:** the GitHub account `CagilciBora` has read-only access to the team repository, so nothing is pushed yet.
   - **Findings from the first read of the raw files (to handle in M2):** a plain day-of-year mean puts the seasonal low on day 366 (44.6%, five leap years only), not on 23 October (46.9%), so the method used in assignment 1 must be identified; the capacity file spells `Papuçdere`; the rain file uses `Darlik`, `B.çekmece`, `ıstırancalar`, a different dam order and one empty column; 21 daily consumption values exactly repeat an earlier value; the official total has two missing days (2020-06-05, 2020-07-31) and two duplicated dates; the two Open-Meteo CSVs have different column orders and end on 2026-11-20.
   - **Open design question (do not act without asking):** consumption exists only for 2011 – Feb 2024 and monthly transfers only from Jul 2021, so the model sees little of either in the 2000–2021 training period. Check in M5–M6 whether the learned response to consumption and transfer scenarios is credible.
-  - **Next:** M2, the historical data pipeline reproducing section 3.
+  - (Superseded by the M2 entry below.)
+- 2026-12-19: **M2 done (historical pipeline).** `uv run python -m reservoir.clean.build` parses the five İBB datasets and the two Open-Meteo CSVs, writes four parquet files to `data/processed/` and `reports/tables/historical_verification.md`. **All 60 published numbers checked from section 3 and assignment 1 are reproduced**; the tests assert this.
+  - **Seasonal cycle resolved:** assignment 1 used the mean by day of year over days 1–365. Day 366 (five leap years only) is excluded; with that, the peak is 13 Apr (82.6%) and the low 23 Oct (46.9%).
+  - **Within-year temperature correlation (0.82)** is reproduced when each year's mean is removed from both consumption and temperature.
+  - **Transfers before Jul 2021** exist only as annual totals (and one half-year total); they are spread evenly over the days of the period and marked `derived`. An even split was chosen over a seasonal profile because only 2.5 years of real monthly values exist, and they come from after the period being filled.
+  - **Corrupt-row rule:** a one-day jump of the total above 15 points that is fully reversed the next day. It finds only 25 Dec 2007.
+  - **Access note:** Bora is in Türkiye, so the İBB, İSKİ and e-Devlet sites should be reachable from his machine; test this first in M3.
+  - **Next:** M3, investigate e-Devlet, İSKİ and news sources for 20 Feb 2024 onwards and build the backfill collector.
+
