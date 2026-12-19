@@ -1,0 +1,272 @@
+{
+ "collected_utc": "20261219T144528Z",
+ "page": "https://iski.istanbul/baraj-doluluk/",
+ "responses": [
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnDortGundekiSu_v2_barajAdi=Alibey.json",
+   "bytes": 668
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnDortGundekiSu_v2_barajAdi=Alibey.json",
+   "bytes": 668
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnDortGundekiSu_v2_barajAdi=Alibey.json",
+   "bytes": 668
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnDortGundekiSu_v2_barajAdi=Alibey.json",
+   "bytes": 668
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnDortGundekiSu_v2_barajAdi=Alibey.json",
+   "bytes": 668
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "genelOran_v2.json",
+   "bytes": 67
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnDortGundekiSu_v2_barajAdi=Alibey.json",
+   "bytes": 668
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOndortGundekiMevcutSuHacmi_v2_barajAdi=Alibey.json",
+   "bytes": 1015
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOndortGundekiMevcutSuHacmi_v2_barajAdi=Alibey.json",
+   "bytes": 1015
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOndortGundekiMevcutSuHacmi_v2_barajAdi=Alibey.json",
+   "bytes": 1015
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOndortGundekiMevcutSuHacmi_v2_barajAdi=Alibey.json",
+   "bytes": 1015
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOndortGundekiMevcutSuHacmi_v2_barajAdi=Alibey.json",
+   "bytes": 1015
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOndortGundekiMevcutSuHacmi_v2_barajAdi=Alibey.json",
+   "bytes": 1015
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "sonOnDortGunDoluluk_v2.json",
+   "bytes": 669
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonBirYildakiAySonuDolulukOranlari_v2_barajAdi=Alibey.json",
+   "bytes": 626
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonBirYildakiAySonuDolulukOranlari_v2_barajAdi=Alibey.json",
+   "bytes": 626
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonBirYildakiAySonuDolulukOranlari_v2_barajAdi=Alibey.json",
+   "bytes": 626
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonBirYildakiAySonuDolulukOranlari_v2_barajAdi=Alibey.json",
+   "bytes": 626
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonBirYildakiAySonuDolulukOranlari_v2_barajAdi=Alibey.json",
+   "bytes": 626
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonBirYildakiAySonuDolulukOranlari_v2_barajAdi=Alibey.json",
+   "bytes": 626
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "sonBirYildakiAySonlariDoluluk_v2.json",
+   "bytes": 520
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnYildakiDolulukOrani_v2_barajAdi=Alibey.json",
+   "bytes": 450
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnYildakiDolulukOrani_v2_barajAdi=Alibey.json",
+   "bytes": 450
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnYildakiDolulukOrani_v2_barajAdi=Alibey.json",
+   "bytes": 450
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnYildakiDolulukOrani_v2_barajAdi=Alibey.json",
+   "bytes": 450
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnYildakiDolulukOrani_v2_barajAdi=Alibey.json",
+   "bytes": 450
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+   "method": "POST",
+   "status": 200,
+   "file": "sonOnYildakiDolulukOrani_v2_barajAdi=Alibey.json",
+   "bytes": 450
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "sonGunDolulukOraniYillaraGore_v2.json",
+   "bytes": 450
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "mevcutSuMiktarlarininBarajlaraGoreDagilimi_v2.json",
+   "bytes": 642
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "sonGunMevcutSuYillaraGore_v2.json",
+   "bytes": 591
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "gunlukOzet_v2.json",
+   "bytes": 1129
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "yillikYagisMiktari_v2.json",
+   "bytes": 539
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "icmeSuyuAritma_sonOndortGundeVerilenSu_v2.json",
+   "bytes": 708
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "icmeSuyuAritma_sonBirYildaVerilenAylikOrtalamaSu_v2.json",
+   "bytes": 699
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "icmeSuyuAritma_sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu_v2.json",
+   "bytes": 526
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "icmeSuyuAritma_sonOnyildaVerilenToplamSu_v2.json",
+   "bytes": 648
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "melenveYesilcayRegulatorlerindenAlinanSu_v2.json",
+   "bytes": 477
+  },
+  {
+   "url": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+   "method": "GET",
+   "status": 200,
+   "file": "listesi_v2.json",
+   "bytes": 1654
+  }
+ ]
+}

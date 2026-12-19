@@ -10,6 +10,7 @@ dependencies = [
     "pyarrow",
     "openpyxl",
     "requests",
+    "playwright>=1.66.1",
 ]
 
 [dependency-groups]

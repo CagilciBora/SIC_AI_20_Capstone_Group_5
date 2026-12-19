@@ -1,0 +1,2387 @@
+[
+ {
+  "timestamp": "20240101045532",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144738",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134600",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154020",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203929",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201745",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120037",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201043",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195129",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181441",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115254",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155040",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102853",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210804",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240305150405",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145520",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160142",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160011",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201909",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150220",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151821",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115307",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165417",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250902194928",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152933",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164833",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193108",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193156",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203200",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/genelOran/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144743",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134605",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154025",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203934",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201749",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120042",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201049",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195134",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181445",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115301",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155049",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102859",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210809",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145526",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160154",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160015",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201914",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150228",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151829",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115311",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165422",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152938",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164835",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193113",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203204",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203303",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/gunlukOzet/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144745",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134607",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203935",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201750",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120044",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201051",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195137",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181447",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115303",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155053",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102902",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210811",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160155",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160017",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201917",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150231",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115313",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165424",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152940",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164837",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193114",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203206",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonBirYildaVerilenAylikOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144744",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134607",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154026",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203935",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201749",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120043",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201050",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195136",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181446",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115302",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155052",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102901",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210811",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145528",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160155",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160017",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201916",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150230",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151830",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115312",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165423",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152940",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164836",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193114",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203206",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOndortGundeVerilenSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144747",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134608",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154029",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203937",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201751",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120046",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201052",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195138",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181449",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115304",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155056",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102903",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210813",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160157",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160019",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201919",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150233",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115315",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165425",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152941",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164837",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193117",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193120",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203209",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnyildaVerilenToplamSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144746",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134607",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154028",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203936",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201751",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120045",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201051",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195138",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181448",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115303",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155055",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102903",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210812",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160156",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160019",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201918",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150232",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115314",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165424",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152940",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164837",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193116",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193206",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203208",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/icmeSuyuAritma/sonOnYildaVerilenYillaraGoreGunlukOrtalamaSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144748",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134610",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154031",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203938",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201753",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120110",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250529072326",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250727104533",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250903114931",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164752",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025165027",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251113214647",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120047",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195140",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181450",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102905",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210815",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160019",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150235",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115316",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152942",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164838",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193118",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203212",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203304",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/listesi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144748",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134609",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154030",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203937",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201752",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120047",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195139",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181450",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115306",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155058",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102904",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210814",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160157",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160019",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201919",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150234",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115316",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152942",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164838",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193117",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203212",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203303",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/melenveYesilcayRegulatorlerindenAlinanSu/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144741",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134603",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154024",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203933",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201748",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120040",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201047",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195132",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181444",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115258",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155046",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102857",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210807",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145524",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160153",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160014",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201912",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150222",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151826",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115309",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165421",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152936",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164835",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193112",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203203",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/mevcutSuMiktarlarininBarajlaraGoreDagilimi/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144740",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134601",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154022",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203931",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201746",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120039",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201045",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195131",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181442",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115255",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155043",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102856",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210806",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240305150408",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145522",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160146",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160013",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201911",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150221",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151823",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115308",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165419",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152935",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164834",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193110",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193116",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203202",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonlariDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120038",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201044",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195130",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181441",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115254",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155041",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102854",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240305150406",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145521",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160144",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160012",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201910",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150221",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151822",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115308",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165418",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250902194929",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152935",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164834",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193109",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193109",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193116",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193205",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193206",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203201",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144739",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134600",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154021",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203930",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201746",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonBirYildakiAySonuDolulukOranlari?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144740",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134602",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154023",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203932",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201747",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120039",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201046",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195132",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181443",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115256",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155045",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102857",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210806",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240305150409",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145523",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160152",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160013",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201912",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150221",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151824",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115309",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165420",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152935",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164834",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193110",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203202",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunDolulukOraniYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144742",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134604",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154024",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203934",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201748",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120041",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201048",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195133",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181444",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115300",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155048",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102858",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210808",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145525",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160153",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160015",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201913",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150227",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151827",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115310",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165421",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152936",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164835",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193112",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203204",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonGunMevcutSuYillaraGore/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120037",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201043",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195129",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181440",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115254",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155040",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102853",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210804",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240305150405",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145520",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160143",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160011",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201909",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150220",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151822",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115307",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165418",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250902194929",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152934",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164833",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193109",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193156",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193205",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203200",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203257",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203259",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144738",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134559",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154020",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203929",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201745",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOndortGundekiMevcutSuHacmi?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120036",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201042",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195128",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181440",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115253",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155037",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102852",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210802",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240305150403",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145519",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160141",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160010",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201908",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150219",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151821",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115306",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165416",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250902194927",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152932",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164832",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193107",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193108",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193108",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193114",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193156",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193203",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203159",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203257",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144737",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134559",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154019",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203928",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201744",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGundekiSu?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144739",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134601",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154021",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203930",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201746",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120038",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201044",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195130",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181442",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115254",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155042",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102855",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210805",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240305150407",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145521",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160144",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160012",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201910",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150220",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151822",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115308",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165418",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250902194929",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152934",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164833",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193109",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193205",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203201",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203300",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnDortGunDoluluk/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120038",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201045",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195131",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181442",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115255",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155044",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102855",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210806",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240305150407",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145523",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160145",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160013",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201911",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150221",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151823",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115308",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165419",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250902194930",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152935",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164835",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193110",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193110",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203201",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203300",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani/v2?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144740",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134601",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154022",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203931",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240115201746",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/sonOnYildakiDolulukOrani?barajAdi=Alibey",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240101045538",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240102144744",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240106134605",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240110154026",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240114203934",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240121120042",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240125201049",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240129195135",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240201181446",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240210115302",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240215155050",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240225102900",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240229210810",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240312145527",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240315160154",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240320160016",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240321201915",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20240325150229",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250301151829",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250302115311",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20250707165422",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251004152939",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251025164836",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251208193113",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ },
+ {
+  "timestamp": "20251210203205",
+  "original": "https://iskiapi.iski.istanbul/api/iski/baraj/yillikYagisMiktari/v2",
+  "statuscode": "200"
+ }
+]
