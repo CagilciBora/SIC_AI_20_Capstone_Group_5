@@ -13,6 +13,7 @@ Run with (resumable; files already present are skipped):
 
 from __future__ import annotations
 
+import calendar
 import json
 import re
 import time
@@ -179,9 +180,119 @@ def collect_haberturk(raw_dir: Path = config.RAW_NEWS / "haberturk") -> dict:
     return counts
 
 
+FOTOMAC_ADDRESS = re.compile(r"/haberler/(20\d{2})/(\d{2})/(\d{2})/([a-z0-9-]+)$")
+
+
+def fotomac_file_name(address: str) -> str | None:
+    """`2025-08-12__<slug>.html` for a dated Fotomaç address."""
+    match = FOTOMAC_ADDRESS.search(address)
+    return f"{match[1]}-{match[2]}-{match[3]}__{match[4][:120]}.html" if match else None
+
+
+def list_fotomac(session: requests.Session, last_year: int | None = None) -> dict[str, str]:
+    """Fotomaç's daily Istanbul dam articles in the Wayback index: address -> capture time.
+
+    The addresses carry the publication day, e.g.
+    `/haberler/2025/08/12/baraj-doluluk-istanbul-baraj-doluluk-oranlari-iski-12-agustos`.
+    Fotomaç later redirects most of these addresses to a newer article, so the
+    archived copy is what gets downloaded. The article is updated during its
+    day, so the last capture made on the publication day (Istanbul time) is
+    chosen, or else the first one after it.
+    """
+    last_year = last_year or time.gmtime().tm_year
+    captures: dict[str, list[str]] = {}
+    for year in range(2024, last_year + 1):
+        response = session.get(
+            CDX_URL,
+            params={
+                "url": f"fotomac.com.tr/haberler/{year}/*", "output": "json", "fl": "timestamp,original",
+                "filter": ["original:.*baraj.*", "statuscode:200"],
+            },
+            timeout=300,
+        )  # fmt: skip
+        response.raise_for_status()
+        for stamp, original in response.json()[1:]:
+            address = re.sub(r"^https?://(www\.)?", "", original.strip()).split("?")[0].split("#")[0]
+            address = "https://www." + re.sub(r"/amp$", "", address.rstrip("/"))
+            if re.search(r"istanbul|iski", address) and FOTOMAC_ADDRESS.search(address):
+                captures.setdefault(address, []).append(stamp)
+        time.sleep(PAUSE_SECONDS)
+
+    chosen = {}
+    for address, stamps in captures.items():
+        year, month, day, _ = FOTOMAC_ADDRESS.search(address).groups()
+        # Istanbul is three hours ahead of the index's UTC stamps.
+        day_start = f"{year}{month}{day}000000"
+        local = sorted((_shift_hours(s, 3), s) for s in stamps)
+        same_day = [s for shifted, s in local if shifted[:8] == day_start[:8]]
+        later = [s for shifted, s in local if shifted >= day_start]
+        if same_day or later:
+            chosen[address] = same_day[-1] if same_day else later[0]
+    return chosen
+
+
+def _shift_hours(stamp: str, hours: int) -> str:
+    moved = time.gmtime(calendar.timegm(time.strptime(stamp, "%Y%m%d%H%M%S")) + hours * 3600)
+    return time.strftime("%Y%m%d%H%M%S", moved)
+
+
+FOTOMAC_FIRST_DAY = "2024-02-20"  # the İBB file covers everything before
+ARCHIVE_PAUSE_SECONDS = 30  # the archive answers HTTP 429 when asked faster
+
+
+def collect_fotomac(
+    raw_dir: Path = config.RAW_NEWS / "fotomac", attempts: int = 4, first_days: set[str] | None = None
+) -> dict:
+    """Download the archived copy of every listed Fotomaç article not yet on disk.
+
+    `index.json` records for each address which capture was saved. Articles
+    for `first_days` ("2025-08-01", ...) are fetched before the others, so the
+    days still missing from the record arrive first.
+    """
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    session = requests.Session()
+    session.headers["User-Agent"] = USER_AGENT
+    index_path = raw_dir / "index.json"
+    known: dict[str, str] = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
+    try:
+        for address, stamp in list_fotomac(session).items():
+            known.setdefault(address, stamp)  # keep the capture already saved
+    except (requests.RequestException, ValueError) as error:
+        print("listing fotomac failed, keeping the saved list:", error)
+    index_path.write_text(json.dumps(dict(sorted(known.items())), indent=1), encoding="utf-8")
+
+    counts = {"listed": len(known), "already_present": 0, "downloaded": 0, "failed": 0}
+    first_days = first_days or set()
+    order = sorted(known.items(), key=lambda item: (fotomac_file_name(item[0])[:10] not in first_days, item[0]))
+    for address, stamp in order:
+        path = raw_dir / fotomac_file_name(address)
+        if path.name[:10] < FOTOMAC_FIRST_DAY:
+            continue
+        if path.exists():
+            counts["already_present"] += 1
+            continue
+        for attempt in range(attempts):
+            try:
+                response = session.get(f"https://web.archive.org/web/{stamp}id_/{address}", timeout=60)
+                response.raise_for_status()
+            except requests.RequestException as error:
+                last_error = error
+                time.sleep(300 * (attempt + 1))
+            else:
+                path.write_bytes(response.content)
+                counts["downloaded"] += 1
+                break
+        else:
+            counts["failed"] += 1
+            print("failed", address, last_error, flush=True)
+        time.sleep(ARCHIVE_PAUSE_SECONDS)
+    return counts
+
+
 def main() -> None:
     print("birgun", collect())
     print("haberturk", collect_haberturk())
+    print("fotomac", collect_fotomac())
 
 
 if __name__ == "__main__":

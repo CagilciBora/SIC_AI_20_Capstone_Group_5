@@ -49,7 +49,8 @@ published only as period totals, spread evenly over the days).
 |---|---|---|
 | `uv run python -m reservoir.collect.iski` | İSKİ's public dam page, read with a browser (run `uv run playwright install chromium` once). Shows only the last 14 days, so run it at least every two weeks | `raw/iski/<UTC time>/` |
 | `uv run python -m reservoir.collect.wayback` | Wayback Machine copies of the same İSKİ responses (slow, resumable) | `raw/iski/wayback/` |
-| `uv run python -m reservoir.collect.news` | Daily dam articles of BirGün and Habertürk | `raw/news/<outlet>/` (not in git) |
+| `uv run python -m reservoir.collect.news` | Daily dam articles of BirGün and Habertürk; archived copies of Fotomaç's daily article from the Internet Archive (slow: one file per 30 s, resumable) | `raw/news/<outlet>/` (not in git) |
+| (file dropped in by hand) | `istanbul_daily_2024-02_to_2026-12_complete_v3.csv`: daily totals a teammate's friend compiled from newspaper pages, 20 Feb 2024 – 19 Dec 2026 | `raw/compiled/` (in git) |
 | `uv run python -m reservoir.collect.dolulukorani` | dolulukorani.com daily Istanbul total | `raw/third_party/dolulukorani/` |
 | `uv run python -m reservoir.collect.open_meteo` | Pure ERA5 for both points and new days for the original weather files | `raw/open_meteo/` |
 
@@ -77,3 +78,14 @@ Each run writes `logs/collect_<date>.log`; a line starting with `FAILED` marks a
 | `m3-in-total-since-1991.xlsx` | Billed consumption per year since 1991 |
 | `ilce-baznda-su-tuketim-miktar-2000-2015.xlsx` | Billed consumption per district and year (2001–2004 clearly incomplete) |
 
+
+## Lower-trust readings (`source = news_compiled`)
+
+The hand-compiled file in `raw/compiled/` and the archived Fotomaç articles are not exact enough to count as
+published values (about one row in four is off, mostly by carrying the previous day's number). `clean/backfill.py`
+uses them only for days that no trusted source covers, and only after screening: the file's own interpolated rows,
+rows copied from dolulukorani.com and rows whose total is really the Ömerli value are dropped; days on which the file
+and Fotomaç disagree are dropped; a value must lie within 0.5 points of the range of the nearest trusted readings
+before and after it. These days carry `flag = single_news_reading`. They fill the series for display and for the
+starting level of a forecast, but they are **not** in `features.OBSERVED_SOURCES`: the model is not trained on them
+and forecasts are not scored against them. Rejected readings are listed in `reports/tables/storage_coverage.md`.

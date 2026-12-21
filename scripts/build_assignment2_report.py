@@ -86,6 +86,9 @@ n_after = len(after)
 n_observed = int(after["source"].isin(features.OBSERVED_SOURCES).sum())
 n_interpolated = int((after["source"] == "interpolated").sum())
 n_missing = int(after["total_pct"].isna().sum())
+n_single = int((after["source"] == "news_compiled").sum())
+from reservoir.clean import backfill, build  # noqa: E402
+single_check = backfill.agreement(backfill.gather(), build.load_historical().storage["total_pct"]).loc["news_compiled"]
 by_source = after["source"].value_counts()
 feature_table_columns = lgbm.feature_sets(
     features.build(storage, pd.read_parquet(config.PROCESSED / "weather_daily.parquet"),
@@ -154,7 +157,7 @@ table(
     ["Data", "Source", "Period", "How it was collected"],
     [
         ["Daily level of each reservoir", "İBB Open Data Portal (İSKİ)", "23 Oct 2000 to 19 Feb 2024", "Downloaded file"],
-        ["Daily level after the file ends", "İSKİ website, news articles, one third-party site", "20 Feb 2024 to today", "Own collectors, raw responses saved"],
+        ["Daily level after the file ends", "İSKİ website, news articles, one third-party site, a hand-compiled list of news readings", "20 Feb 2024 to today", "Own collectors, raw responses saved; one file compiled by a team member"],
         ["Rain at each reservoir, city consumption", "İBB Open Data Portal (İSKİ)", "2011 to 18 Feb 2024", "Downloaded file"],
         ["Melen and Yeşilçay transfers", "İBB Open Data Portal; İSKİ website", "2014 to 2025", "Files; yearly totals from the website"],
         ["Weather (rain, temperature, evaporation)", "ERA5 reanalysis through Open-Meteo", "2000 to today", "API, two grid points"],
@@ -165,13 +168,25 @@ table(
 para(
     f"The gap after February 2024. The official daily file ends on 19 February 2024 and the open data portal "
     f"has not been updated since. The İSKİ website shows only the last 14 days. The series was therefore "
-    f"rebuilt from three kinds of sources, in this order of trust: İSKİ's own figures (the live page and "
-    f"copies kept by the Internet Archive), daily news articles that quote the İSKİ figure, and a third-party "
-    f"site that republishes it. Every value keeps a label with its source. Of the {n_after:,} days since "
-    f"20 February 2024, {n_observed} have a published value ({int(by_source.get('iski_web', 0))} from İSKİ, "
-    f"{int(by_source.get('news', 0))} from news, {int(by_source.get('third_party', 0))} from the third-party site), "
-    f"{n_interpolated} lie in gaps of at most seven days and were filled by a straight line, and {n_missing} "
-    f"remain missing. On the 18 days that both İSKİ and the third-party site cover, the values differ by at most 0.06 percentage points."
+    f"rebuilt from sources of two levels of trust. Trusted, in this order: İSKİ's own figures (the live page and "
+    f"copies kept by the Internet Archive), BirGün's daily article that quotes the İSKİ figure, and a third-party "
+    f"site that republishes it. Of the {n_after:,} days since 20 February 2024, {n_observed} have such a value "
+    f"({int(by_source.get('iski_web', 0))} from İSKİ, {int(by_source.get('news', 0))} from news, "
+    f"{int(by_source.get('third_party', 0))} from the third-party site); where they overlap with İSKİ they differ "
+    f"by at most 0.06 percentage points. Only these days are used to train and to score the models."
+)
+para(
+    f"A second, lower level of trust covers {n_single} further days: single readings from other newspapers, "
+    f"taken from a list compiled by hand by a team member and from archived Fotomaç articles. We checked the list "
+    f"against İSKİ's own values on the days both cover. About three readings in four were exact; most of the "
+    f"others carried the previous day's value, and a few were plainly wrong (for example the Ömerli reservoir's "
+    f"value in place of the city total). After removing readings that contradict each other or fall outside the "
+    f"range of the trusted values around them, the remaining ones differ from İSKİ by "
+    f"{single_check['mean_abs_diff']:.2f} points on average and {single_check['max_abs_diff']:.2f} at most "
+    f"({int(single_check['days'])} shared days). That is good enough to draw the level and to fill gaps, but an error of one day is too large "
+    f"for a model that learns daily changes, so these days are not used as training targets or for scoring. "
+    f"{n_interpolated} days in gaps of at most seven days are filled by a straight line and {n_missing} remain "
+    f"missing. Every value keeps a label with its source."
 )
 figure("02_coverage_after_ibb.png", "Source of each daily value after the official file ends.")
 para(

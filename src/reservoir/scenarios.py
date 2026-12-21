@@ -113,11 +113,14 @@ def known_weather(weather: pd.DataFrame, forecast_archive: pd.DataFrame, last_da
 
     ERA5 arrives about five days late. The missing recent days are taken from
     the archived one-day-ahead forecasts, the closest thing to an observation
-    that exists on the day. Returns the table and the number of days filled.
+    that exists on the day. Where the one-day-ahead forecast of a day was not
+    archived, the shortest lead that was is used instead. Returns the table
+    and the number of days filled.
     """
     columns = list(features.WEATHER_INPUTS)
     table = weather[columns].reindex(pd.date_range(weather.index[0], last_day))
-    lead1 = forecast_archive[forecast_archive["lead_days"] == 1]
+    complete = forecast_archive.dropna(subset=list(ARCHIVE_VARIABLES)).sort_values("lead_days")
+    lead1 = complete.drop_duplicates(["side", "date"], keep="first")
     filled = pd.Series(False, index=table.index)
     for side in features.SIDES:
         side_rows = lead1[lead1["side"] == side].set_index("date")

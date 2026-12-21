@@ -163,4 +163,4 @@ TRAIN_END = date(2021, 12, 31)
 VALID_END = date(2023, 12, 31)
 
 # Allowed values of the `source` column in processed data.
-SOURCES = ("ibb_file", "iski_web", "edevlet", "news", "third_party", "derived", "interpolated")
+SOURCES = ("ibb_file", "iski_web", "edevlet", "news", "third_party", "news_compiled", "derived", "interpolated")

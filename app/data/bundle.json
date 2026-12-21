@@ -1,6 +1,6 @@
 {
- "origin": "2026-12-18",
- "origin_pct": 76.51,
+ "origin": "2026-12-20",
+ "origin_pct": 75.34,
  "capacity_m3": 867891000.0,
  "columns": [
   "storage_pct",
@@ -44,14 +44,14 @@
   "is_bayram"
  ],
  "info": {
-  "issued": "2026-12-19",
+  "issued": "2026-12-21",
   "trees": 645,
   "paths": 500,
   "recent_days_filled_from_forecasts": 5,
   "weather_sources": {
    "esp": 44,
-   "ec46": 30,
-   "ensemble": 15
+   "ec46": 31,
+   "ensemble": 14
   },
   "origin_source": "iski_web"
  }

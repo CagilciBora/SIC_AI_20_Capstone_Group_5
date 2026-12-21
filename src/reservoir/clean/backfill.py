@@ -6,7 +6,12 @@ trust:
 1. `iski_web`: İSKİ's own responses, captured live or kept by the Wayback
    Machine (two decimals);
 2. `news`: BirGün's daily article quoting İSKİ;
-3. `third_party`: dolulukorani.com's daily list (one decimal).
+3. `third_party`: dolulukorani.com's daily list (one decimal);
+4. `news_compiled`: single readings from other newspapers, taken from a
+   teammate's hand-compiled file and from archived Fotomaç articles. Checked
+   against İSKİ these are exact on about three days in four and carry the
+   previous day's value on most of the others, so they fill gaps but do not
+   count as observed days for training or scoring (`features.OBSERVED_SOURCES`).
 
 A lower source is used for a day only when no higher one has it. Days with
 no evidence are filled by straight-line interpolation only inside short gaps
@@ -27,7 +32,10 @@ from reservoir.clean import iski, news
 from reservoir.collect.dolulukorani import RAW_DIR as DOLULUKORANI_DIR
 
 MAX_FILL_DAYS = 7
-PRIORITY = ("iski_web", "news", "third_party")
+PRIORITY = ("iski_web", "news", "third_party", "news_compiled")
+COMPILED_FILE = config.RAW / "compiled" / "istanbul_daily_2024-02_to_2026-12_complete_v3.csv"
+COMPILED_AGREE_POINTS = 0.02  # the file and Fotomaç count as agreeing within this
+COMPILED_RANGE_MARGIN = 0.5  # a reading may leave the range of its trusted neighbours by this much
 # A change of the city total larger than this between two consecutive days is
 # listed for review. The largest genuine one-day rise on record is 10.45.
 REVIEW_JUMP_POINTS = 3.0
@@ -63,10 +71,16 @@ def gather() -> dict[str, pd.DataFrame]:
     # 0.03 points on every shared day, while Habertürk is off by up to 0.17
     # (it sometimes prints an earlier reading). `_series` keeps the last row.
     news_all = news_all.sort_values("endpoint", ascending=False, kind="stable")
+    third_party = load_third_party()
+    trusted = pd.concat([_series(table, "total") for table in (iski_latest, news_all, third_party)])
+    trusted = trusted[~trusted.index.duplicated(keep="first")].sort_index()
+    compiled, compiled_rejected = load_compiled(trusted)
     return {
         "iski_web": iski_latest,
         "news": news_all,
-        "third_party": load_third_party(),
+        "third_party": third_party,
+        "news_compiled": compiled,
+        "_compiled_rejected": compiled_rejected,
         "_iski_conflicts": conflicts,
         "_iski_unreadable": pd.DataFrame({"file": unreadable}),
         "_news_rejected": rejected,
@@ -83,7 +97,7 @@ def agreement(sources: dict[str, pd.DataFrame], historical_total: pd.Series) -> 
     reference = pd.concat([historical_total, _series(sources["iski_web"], "total")])
     reference = reference[~reference.index.duplicated(keep="first")].sort_index()
     rows = []
-    for name in ("news", "third_party"):
+    for name in ("news", "third_party", "news_compiled"):
         pair = pd.concat([reference.rename("ref"), _series(sources[name], "total").rename("x")], axis=1).dropna()
         diff = (pair["x"] - pair["ref"]).abs()
         rows.append(
@@ -97,6 +111,51 @@ def agreement(sources: dict[str, pd.DataFrame], historical_total: pd.Series) -> 
             }
         )
     return pd.DataFrame(rows).set_index("source")
+
+
+def load_compiled(trusted_total: pd.Series, path: Path = COMPILED_FILE) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Lower-trust daily totals, and the readings that were rejected with the reason.
+
+    Two inputs are combined: the teammate's file (rows it marks as
+    interpolated, rows that only repeat dolulukorani.com, and rows whose total
+    is really the Ömerli value are dropped) and the archived Fotomaç articles.
+    A day is used when
+    - both inputs have it and agree, or only one has it, and
+    - the value does not leave the range spanned by the nearest trusted
+      readings before and after it by more than `COMPILED_RANGE_MARGIN`.
+    Days on which the two inputs disagree are not used at all.
+    """
+    file_total = pd.Series(dtype="float64")
+    rejected: list[tuple] = []
+    if path.exists():
+        table = pd.read_csv(path, parse_dates=["date"]).set_index("date")
+        table = table[(table["is_interpolated"] == 0) & (table["source"] != "dolulukorani_api")]
+        wrong_column = table["total_fill_rate"] == table["omerli"]
+        rejected += [(d.date(), "file", v, "total equals the Ömerli value") for d, v in table.loc[wrong_column, "total_fill_rate"].items()]
+        file_total = table.loc[~wrong_column, "total_fill_rate"].astype("float64")
+    fotomac = news.load_fotomac()
+
+    both = pd.concat([file_total.rename("file"), fotomac.rename("fotomac")], axis=1, sort=True)
+    known = trusted_total.reindex(both.index.union(trusted_total.index)).sort_index()
+    before, after = known.ffill().reindex(both.index), known.bfill().reindex(both.index)
+    low = pd.concat([before, after], axis=1).min(axis=1) - COMPILED_RANGE_MARGIN
+    high = pd.concat([before, after], axis=1).max(axis=1) + COMPILED_RANGE_MARGIN
+
+    rows = []
+    for day, pair in both.iterrows():
+        values = pair.dropna()
+        if len(values) == 2 and abs(values["file"] - values["fotomac"]) > COMPILED_AGREE_POINTS:
+            rejected.append((day.date(), "file and fotomac", f"{values['file']} / {values['fotomac']}", "the two disagree"))
+            continue
+        value = float(values["fotomac"] if "fotomac" in values else values["file"])
+        if not low[day] <= value <= high[day]:  # also false when a neighbour is missing
+            rejected.append((day.date(), "+".join(values.index), value, "outside the range of the trusted readings around it"))
+            continue
+        rows.append((day, "total", "pct", value, "+".join(values.index), pd.NaT, "news_compiled"))
+    return (
+        pd.DataFrame(rows, columns=iski.COLUMNS),
+        pd.DataFrame(rejected, columns=["date", "input", "value", "reason"]),
+    )
 
 
 def build_storage(historical: pd.DataFrame, sources: dict[str, pd.DataFrame], last_day: pd.Timestamp) -> pd.DataFrame:
@@ -114,6 +173,8 @@ def build_storage(historical: pd.DataFrame, sources: dict[str, pd.DataFrame], la
         take = new["total_pct"].isna() & total.notna()
         new.loc[take, "total_pct"] = total[take]
         new.loc[take, "source"] = name
+        if name == "news_compiled":
+            new.loc[take, "flag"] = "single_news_reading"
         for dam in config.DAMS:
             values = _series(sources[name], dam).reindex(days)
             use = new[f"{dam}_pct"].isna() & values.notna()

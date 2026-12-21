@@ -7,8 +7,9 @@ early February 2024), so it drives days 1–7 of the honest hindcast.
 
 One raw CSV per point and calendar year is saved unchanged to
 data/raw/open_meteo/previous_runs/<side>__<first day>_<last day>.csv.
-Past years already on disk are skipped; the current year is downloaded again
-under a new name. Run with:
+Days already on disk are not asked for again: each run downloads only from
+two days before the newest saved day to yesterday (a whole year at once is
+often refused with "too many requests"). Run with:
 
     uv run python -m reservoir.collect.previous_runs
 """
@@ -37,7 +38,7 @@ def hourly_variables() -> str:
 
 
 def collect(raw_dir: Path = RAW_DIR, today: date | None = None) -> list[Path]:
-    """Download every year from the archive start to yesterday that is not on disk."""
+    """Download, year by year, the days from the archive start to yesterday that are not on disk."""
     raw_dir.mkdir(parents=True, exist_ok=True)
     last = (today or date.today()) - timedelta(days=1)
     written = []
@@ -45,9 +46,15 @@ def collect(raw_dir: Path = RAW_DIR, today: date | None = None) -> list[Path]:
         for year in range(ARCHIVE_START.year, last.year + 1):
             first_day = max(ARCHIVE_START, date(year, 1, 1))
             last_day = min(last, date(year, 12, 31))
+            saved_until = [
+                date.fromisoformat(existing.stem.split("_")[-1])
+                for existing in raw_dir.glob(f"{point.side}__{year}-*.csv")
+            ]
+            if saved_until:
+                if max(saved_until) >= last_day:
+                    continue
+                first_day = max(first_day, max(saved_until) - timedelta(days=2))
             path = raw_dir / f"{point.side}__{first_day.isoformat()}_{last_day.isoformat()}.csv"
-            if path.exists():
-                continue
             response = requests.get(
                 URL,
                 params={

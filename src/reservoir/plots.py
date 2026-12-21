@@ -24,6 +24,7 @@ BAND_ALPHA = 0.18
 THRESHOLD = config.THRESHOLD_PCT
 MODEL, RIVAL = "LightGBM roll-out", "Historical-change ensemble"
 SOURCE_LABEL = {"iski_web": "İSKİ website", "news": "News articles", "third_party": "Third-party site",
+                "news_compiled": "Single news reading (lower trust)",
                 "interpolated": "Interpolated (gap of 7 days or less)", "missing": "Missing"}
 
 plt.rcParams.update({
@@ -80,9 +81,11 @@ def storage_series() -> None:
 def coverage_after_ibb() -> None:
     storage = _read("storage_daily")["2024-02-20":]
     kind = storage["source"].where(storage["flag"] != "missing", "missing")
-    order = ["iski_web", "news", "third_party", "interpolated", "missing"]
-    colors = {"iski_web": BLUE, "news": ORANGE, "third_party": AQUA, "interpolated": "#b9b9b9", "missing": INK}
-    fig, ax = plt.subplots(figsize=(10, 2.8))
+    order = ["iski_web", "news", "third_party", "news_compiled", "interpolated", "missing"]
+    # Every row is named on the axis, so colour only separates the rows visually.
+    colors = {"iski_web": BLUE, "news": ORANGE, "third_party": AQUA, "news_compiled": "#8a63d2",
+              "interpolated": "#b9b9b9", "missing": INK}
+    fig, ax = plt.subplots(figsize=(10, 3.2))
     for row, name in enumerate(order):
         days = kind.index[kind == name]
         ax.scatter(days, np.full(len(days), row), marker="|", s=160, linewidths=1, color=colors[name])

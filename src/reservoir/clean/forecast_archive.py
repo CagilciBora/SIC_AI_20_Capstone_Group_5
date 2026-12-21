@@ -59,3 +59,14 @@ def load_side(raw_dir: Path, side: str) -> pd.DataFrame:
 def load_forecast_archive(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
     """Both sides, all leads."""
     return pd.concat([load_side(raw_dir, p.side) for p in config.WEATHER_POINTS], ignore_index=True)
+
+
+def main() -> None:
+    """Write data/processed/forecast_archive_daily.parquet, read by the hindcast and the live forecast."""
+    archive = load_forecast_archive()
+    archive.to_parquet(config.PROCESSED / "forecast_archive_daily.parquet", index=False)
+    print(f"wrote data/processed/forecast_archive_daily.parquet: {len(archive)} rows to {archive['date'].max().date()}")
+
+
+if __name__ == "__main__":
+    main()
