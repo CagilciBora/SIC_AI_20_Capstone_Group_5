@@ -11,6 +11,8 @@ data/raw/**
 !data/raw/**/*.csv
 !data/raw/**/*.md
 !data/raw/**/.gitkeep
+# İBB Open Data files: small, and needed to rebuild everything from a fresh clone
+!data/raw/ibb/*.xlsx
 # İSKİ captures are small and cannot be downloaded again later, so they are kept
 !data/raw/iski/**/*.json
 !data/raw/iski/**/*.html
@@ -19,6 +21,9 @@ data/raw/**
 !data/raw/open_meteo/forecasts/**/*.json
 data/interim/**
 !data/interim/.gitkeep
+# Figures read from the saved news articles (the articles themselves stay local)
+!data/interim/*_readings.csv
+!data/interim/news_rejected.csv
 data/processed/**
 !data/processed/.gitkeep
 

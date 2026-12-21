@@ -1,0 +1,25 @@
+file,reason
+birgun/506728.html,"expected one city total, found [72.77, 73.25]"
+birgun/508843.html,"expected one city total, found [75.97, 76.37]"
+birgun/719950.html,"expected one city total, found [66.06, 84.8, 91.87]"
+birgun/725853.html,"expected one city total, found [56.09, 58.03]"
+haberturk/2946410.html,title does not name the publication day
+haberturk/2952252.html,"expected one city total tied to the day, found []"
+haberturk/3074716.html,"expected one city total tied to the day, found []"
+haberturk/3665419.html,"expected one city total tied to the day, found []"
+haberturk/3665750.html,"expected one city total tied to the day, found []"
+haberturk/3666167.html,no title or publication date
+haberturk/3667112.html,"expected one city total tied to the day, found []"
+haberturk/3669577.html,no title or publication date
+haberturk/3670300.html,no title or publication date
+haberturk/3716308.html,"expected one city total tied to the day, found []"
+haberturk/3721791.html,"expected one city total tied to the day, found []"
+haberturk/3726007.html,"expected one city total tied to the day, found []"
+haberturk/3739515.html,"expected one city total tied to the day, found []"
+haberturk/3780842.html,"expected one city total tied to the day, found []"
+haberturk/3821527.html,"expected one city total tied to the day, found []"
+haberturk/3830060.html,"expected one city total tied to the day, found []"
+haberturk/3831520.html,"expected one city total tied to the day, found []"
+haberturk/3834112.html,"expected one city total tied to the day, found []"
+haberturk/3844349.html,"expected one city total tied to the day, found [17.91, 20.0]"
+haberturk/3866823.html,title does not name the publication day

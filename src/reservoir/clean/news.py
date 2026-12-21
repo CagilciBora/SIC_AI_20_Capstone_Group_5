@@ -200,22 +200,53 @@ def parse_fotomac(page: str) -> tuple[dict | None, str]:
 _OUTLETS = {"birgun": parse_article, "haberturk": parse_haberturk}
 
 
-def load_fotomac(raw_dir: Path = config.RAW_NEWS / "fotomac") -> pd.Series:
-    """City total per day from the saved Fotomaç articles (lower trust, see `backfill.load_compiled`)."""
+# The saved articles are newspaper pages and stay out of git. The figures read
+# from them are kept in these two small tables, so that a fresh clone (or the
+# scheduled job on GitHub) can rebuild the series without the articles.
+READINGS_FILE = config.INTERIM / "news_readings.csv"
+FOTOMAC_FILE = config.INTERIM / "fotomac_readings.csv"
+REJECTED_FILE = config.INTERIM / "news_rejected.csv"
+
+
+def load_fotomac(raw_dir: Path = config.RAW_NEWS / "fotomac", saved: Path | None = FOTOMAC_FILE) -> pd.Series:
+    """City total per day from the saved Fotomaç articles (lower trust, see `backfill.load_compiled`).
+
+    Without saved articles the figures come from the `saved` table, which is
+    rewritten whenever articles are present.
+    """
+    pages = sorted(raw_dir.glob("*.html"))
+    if not pages and saved is not None and saved.exists():
+        return pd.read_csv(saved, parse_dates=["date"]).set_index("date")["total_pct"]
     totals: dict[pd.Timestamp, float] = {}
-    for path in sorted(raw_dir.glob("*.html")):
+    for path in pages:
         parsed, _ = parse_fotomac(path.read_text(encoding="utf-8", errors="replace"))
         if parsed is not None:
             totals.setdefault(parsed["date"], parsed["total"])
-    return pd.Series(totals, dtype="float64").sort_index()
+    series = pd.Series(totals, dtype="float64").sort_index().rename("total_pct").rename_axis("date")
+    if pages and saved is not None:
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        series.to_csv(saved)
+    return series
 
 
-def load_observations(raw_dir: Path = config.RAW_NEWS) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Observations from all saved articles of all outlets, and the rejected files with reasons."""
+def load_observations(
+    raw_dir: Path = config.RAW_NEWS, saved: tuple[Path, Path] | None = (READINGS_FILE, REJECTED_FILE)
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Observations from all saved articles of all outlets, and the rejected files with reasons.
+
+    Without saved articles both tables are read from `saved`, which is
+    rewritten whenever articles are present.
+    """
+    pages = {outlet: sorted((raw_dir / outlet).glob("*.html")) for outlet in _OUTLETS}
+    if not any(pages.values()) and saved is not None and saved[0].exists():
+        return (
+            pd.read_csv(saved[0], parse_dates=["date", "retrieved"]),
+            pd.read_csv(saved[1]) if saved[1].exists() else pd.DataFrame(columns=["file", "reason"]),
+        )
     records = []
     rejected = []
     for outlet, parser in _OUTLETS.items():
-        for path in sorted((raw_dir / outlet).glob("*.html")):
+        for path in pages[outlet]:
             parsed, reason = parser(path.read_text(encoding="utf-8", errors="replace"))
             if parsed is None:
                 rejected.append((f"{outlet}/{path.name}", reason))
@@ -224,7 +255,10 @@ def load_observations(raw_dir: Path = config.RAW_NEWS) -> tuple[pd.DataFrame, pd
             records.append((parsed["date"], "total", "pct", parsed["total"], *common))
             for dam, value in parsed["dams"].items():
                 records.append((parsed["date"], dam, "pct", value, *common))
-    return (
-        pd.DataFrame(records, columns=COLUMNS),
-        pd.DataFrame(rejected, columns=["file", "reason"]),
-    )
+    observations = pd.DataFrame(records, columns=COLUMNS)
+    rejections = pd.DataFrame(rejected, columns=["file", "reason"])
+    if any(pages.values()) and saved is not None:
+        saved[0].parent.mkdir(parents=True, exist_ok=True)
+        observations.to_csv(saved[0], index=False)
+        rejections.to_csv(saved[1], index=False)
+    return observations, rejections
