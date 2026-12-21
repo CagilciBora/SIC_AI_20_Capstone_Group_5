@@ -25,7 +25,8 @@ DATA = ROOT / "app" / "data"
 BLUE, ORANGE, GREY = "#257de0", "#f47230", "#8a8a8a"
 THRESHOLD = config.THRESHOLD_PCT
 SOURCE_NAME = {"ibb_file": "İBB open data file", "iski_web": "İSKİ website", "news": "news article",
-               "third_party": "third-party site", "interpolated": "interpolated", "edevlet": "e-Devlet"}
+               "third_party": "third-party site that republishes İSKİ's figure", "interpolated": "interpolated",
+               "edevlet": "e-Devlet", "news_compiled": "single newspaper reading (lower trust)"}
 
 st.set_page_config(page_title="Istanbul Reservoir Foresight", layout="wide")
 
@@ -48,6 +49,22 @@ def load_table(name: str) -> pd.DataFrame:
 @st.cache_data
 def scenario_paths(consumption_pct: float, transfer_pct: float, rain_factor: float) -> np.ndarray:
     return forecast.compute_paths(load_bundle(), load_model(), consumption_pct, transfer_pct, rain_factor)
+
+
+@st.cache_data
+def drivers_30_days() -> pd.Series:
+    return forecast.explain_paths(load_bundle(), load_model(), 30)
+
+
+@st.cache_data
+def test_scores() -> pd.DataFrame | None:
+    """Scores of the model on the test years, by horizon; None if the table was not exported."""
+    path = DATA / "hindcast_scores.csv"
+    if not path.exists():
+        return None
+    scores = pd.read_csv(path)
+    scores = scores[scores["period"].str.startswith("test")]
+    return scores.pivot(index="model", columns="horizon", values=["mae", "coverage_80", "n"])
 
 
 def published(storage: pd.DataFrame) -> pd.Series:
@@ -120,13 +137,33 @@ def page_today() -> None:
         f"{sources.get('ec46', 0)} days, then the weather of past years for {sources.get('esp', 0)} days "
         f"(forecasts issued {bundle.info['issued']})."
     )
-    with st.expander("How good are these forecasts?"):
-        st.markdown(
-            "Checked on 2024 to 2026 with forecasts re-made for every past day: the median was off by about "
-            "**3.7 points after 30 days, 7.4 after 60 and 9.8 after 90**. The 80% band contained the outcome "
-            "78%, 73% and 71% of the time, so it is slightly too narrow at long range. "
-            "Most of the error is rain that nobody can know that far ahead."
+    with st.expander("What is moving the forecast over the next 30 days?"):
+        parts = drivers_30_days().rename("points").rename_axis("part").reset_index()
+        st.altair_chart(
+            alt.Chart(parts).mark_bar(color=BLUE, cornerRadiusEnd=4).encode(
+                x=alt.X("points:Q", title="Contribution to the change in storage over 30 days, percentage points"),
+                y=alt.Y("part:N", sort="-x", title=None, axis=alt.Axis(labelLimit=320)),
+                tooltip=[alt.Tooltip("part:N", title="Part"), alt.Tooltip("points:Q", title="Points", format="+.1f")],
+            ).properties(height=alt.Step(30)), width="stretch")
+        st.caption(
+            f"The model's predicted change, split by SHAP values and averaged over the simulated paths "
+            f"(sum {parts['points'].sum():+.1f} points). Bars to the right raise storage, bars to the left lower it. "
+            "The split describes what the model has learned, not a measured water balance; consumption and transfers "
+            "are not inputs of the model."
         )
+    scores = test_scores()
+    if scores is not None and "LightGBM roll-out" in scores.index:
+        with st.expander("How good are these forecasts?"):
+            m = scores.loc["LightGBM roll-out"]
+            best_rival = scores["mae"].drop("LightGBM roll-out").min()
+            st.markdown(
+                f"Checked on 2024 to 2026 with forecasts re-made for {int(m['n'][30])} past days: the median was off by about "
+                f"**{m['mae'][30]:.1f} points after 30 days, {m['mae'][60]:.1f} after 60 and {m['mae'][90]:.1f} after 90** "
+                f"(best simple method: {best_rival[30]:.1f}, {best_rival[60]:.1f} and {best_rival[90]:.1f}). "
+                f"The 80% band contained the outcome {m['coverage_80'][30]:.0%}, {m['coverage_80'][60]:.0%} and "
+                f"{m['coverage_80'][90]:.0%} of the time, so it is slightly too narrow at long range. "
+                "Most of the error is rain that nobody can know that far ahead."
+            )
     latest = storage.loc[bundle.origin].filter(like="_pct").drop("total_pct").dropna()
     if len(latest):
         with st.expander("Level of each reservoir"):
@@ -216,10 +253,51 @@ def page_replay() -> None:
 
 st.title("Istanbul Reservoir Foresight")
 st.caption("90-day outlook for the total water stored in Istanbul's ten reservoirs. Samsung Innovation Campus capstone, Group 5.")
-today, scenario, replay = st.tabs(["Today", "Scenario", "Replay"])
+def page_about() -> None:
+    storage = load_table("storage_recent")
+    after = storage[storage.index > "2024-02-19"]
+    counts = after["source"].fillna("missing").value_counts()
+    trusted = int(counts.reindex(list(features.OBSERVED_SOURCES)).sum())
+    st.subheader("What this is, and what it is not")
+    st.markdown(
+        f"""
+**What it does.** Every day the app takes the latest published storage level and simulates the next 90 days
+{load_bundle().info['paths']} times, each with a different possible weather. A machine-learning model (LightGBM), trained on
+daily records since 2000, turns each day's weather into a change in storage. The spread of the simulated paths
+is the uncertainty.
+
+**Who it is for.** Anyone who wants to see the risk ahead and not only today's percentage: residents, journalists,
+students, and people who plan saving campaigns. It supports UN Sustainable Development Goals 6 (clean water) and
+13 (climate action).
+
+**Limits you should know.**
+- It is a student project, **not an official İSKİ or İBB forecast**, and no basis for operational decisions.
+- Rain beyond about two weeks cannot be forecast. After that the paths use the weather of past years, so the band
+  is wide for a reason.
+- The warning was tested on only four falls below 30% (2023, 2024, 2025). In those years it gave roughly three to
+  five weeks of notice at the 90-day horizon, about as much as a simple method based on past years.
+- The model does not see consumption or transfers, which İSKİ changes during a drought. In summer 2025 storage
+  fell faster than every median forecast.
+- Scenario sliders for consumption and transfers use a plain water balance, an assumption that the data could not confirm.
+- The open İBB series ends on 19 February 2024. Of the {len(after):,} days since then, {trusted} are published values
+  from İSKİ, news articles or a site that republishes İSKİ's figure, {int(counts.get('news_compiled', 0))} are single
+  newspaper readings of lower trust (shown nowhere as published levels and not used to train or score the model),
+  and {int(counts.get('interpolated', 0))} are interpolated.
+
+**Data.** Reservoir levels, consumption and transfers: İBB Open Data Portal and İSKİ. Weather: ERA5 and ECMWF
+forecasts through Open-Meteo. No personal data are used.
+
+**Code and report.** github.com/edasaruhan/SIC_AI_20_Capstone_Group_5
+"""
+    )
+
+
+today, scenario, replay, about = st.tabs(["Today", "Scenario", "Replay", "About and limits"])
 with today:
     page_today()
 with scenario:
     page_scenario()
 with replay:
     page_replay()
+with about:
+    page_about()

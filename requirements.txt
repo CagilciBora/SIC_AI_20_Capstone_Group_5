@@ -6,3 +6,6 @@ pandas
 pyarrow
 lightgbm
 holidays
+# imported by modules the app loads (baselines and model helpers), not used at run time
+scikit-learn
+statsmodels

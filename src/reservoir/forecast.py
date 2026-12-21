@@ -114,6 +114,44 @@ def compute_paths(bundle: Bundle, model, consumption_change_pct: float = 0.0, tr
     return hindcast.widen(np.clip(paths - bundle.error_tracks, 0.0, 100.0))
 
 
+def feature_group(name: str) -> str:
+    """Plain-language group of a model feature, for the per-forecast explanation."""
+    if name in features.STATE_COLUMNS:
+        return "Current storage level"
+    if name.startswith("rain_minus_et0"):
+        return "Rain minus evaporation, last 30 to 90 days"
+    if name.startswith(("rain_", "wet_days", "days_since")):
+        return "Rain, recent and expected"
+    if name.startswith(("et0_", "tmean")):
+        return "Evaporation and temperature"
+    return "Time of year"
+
+
+def explain_paths(bundle: Bundle, model, days: int = 30, every: int = 5) -> pd.Series:
+    """What moves the forecast over the next `days` days, in percentage points per feature group.
+
+    At every step of the roll-out the model's predicted change is split into
+    SHAP contributions (LightGBM's own `pred_contrib`); they are averaged over
+    the paths and summed over the days. "Average day" is the model's mean daily
+    change over the training record. The parts add up to the mean change of
+    the paths before the model-error tracks and the limits at 0 and 100% are
+    applied, so the total is close to, not equal to, the published median.
+    """
+    weather = {k: v[::every] for k, v in bundle.weather.items()}  # every fifth path is enough for a mean
+    drivers = scenarios.driver_paths(bundle.origin, weather, bundle.columns[len(features.STATE_COLUMNS) :])
+    level = np.full(len(drivers), bundle.origin_pct)
+    total = np.zeros(len(bundle.columns) + 1)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for k in range(days):
+            X = np.hstack([lgbm.state_array(level), drivers[:, k, :]])
+            parts = model.predict(X, pred_contrib=True)
+            total += parts.mean(axis=0)
+            level = np.clip(level + parts.sum(axis=1), 0.0, 100.0)
+    groups = [feature_group(c) for c in bundle.columns] + ["Average day of the record"]
+    return pd.Series(total, index=groups).groupby(level=0).sum().sort_values()
+
+
 def reference_demand(origin: pd.Timestamp) -> tuple[np.ndarray, np.ndarray]:
     """Consumption and transfers of the same 90 days one year earlier, million m3 per day."""
     days = pd.date_range(origin + pd.Timedelta(days=1), periods=H) - pd.DateOffset(years=1)
@@ -178,6 +216,9 @@ def export_app_data(bundle: Bundle, model: lgb.LGBMRegressor, folder: Path = APP
         source = config.PROCESSED / f"{name}.parquet"
         if source.exists():
             shutil.copy(source, folder / f"{name}.parquet")
+    scores = config.ROOT / "reports" / "tables" / "hindcast_scores.csv"
+    if scores.exists():
+        shutil.copy(scores, folder / "hindcast_scores.csv")
 
 
 def main() -> None:
