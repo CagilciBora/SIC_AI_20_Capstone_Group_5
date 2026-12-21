@@ -33,7 +33,7 @@ Mean error of the median forecast, in percentage points of storage:
 |---|---|---|---|
 | **LightGBM roll-out (this project)** | **3.7** | **7.4** | **10.0** |
 | SARIMAX, calendar only | 4.7 | 8.1 | 10.8 |
-| Day-of-year climatology | 5.1 | 9.1 | 11.2 |
+| Day-of-year climatology | 5.1 | 9.0 | 11.2 |
 | Historical-change ensemble | 5.3 | 9.4 | 11.5 |
 | Persistence (no change) | 9.2 | 17.0 | 21.9 |
 
