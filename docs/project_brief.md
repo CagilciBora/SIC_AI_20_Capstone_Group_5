@@ -41,7 +41,7 @@ This is the team's permanent project brief: design, data sources, conventions an
 
    The question to answer: **how many days earlier could we have warned in 2023 and in 2025?**
 8. **Explainability:** SHAP on the LightGBM model, summary and per-forecast attributions.
-9. **App:** Streamlit, hosted on Hugging Face Spaces, with three pages:
+9. **App:** Streamlit, hosted on Streamlit Community Cloud (changed 2026-12-21 with Bora's approval: Hugging Face made Docker Spaces a paid feature), with three pages:
    - Today: current level, 90-day fan chart, threshold probability, "days of water left";
    - Scenario: consumption −20%…+10%, Melen transfer and rainfall multiplier sliders → days gained;
    - Replay: pick a past date and show the forecast made then next to what actually happened.
@@ -380,3 +380,4 @@ The report is drafted as a `.docx` with python-docx or docx-js, in academic Engl
 - 2026-12-21 (evening): **Pushed to the team repository** (`edasaruhan/SIC_AI_20_Capstone_Group_5`, branch `main`). The brief moved from the repository root to `docs/project_brief.md`.
   - **Bug found by the first test run on GitHub:** the `holidays` package names holidays in the machine's language, so on a server without an English locale `features.bayram_days` returned nothing and `is_bayram` would have been 0 on every day. English names are now requested explicitly; results on the development machine are unchanged (its locale was English). Tests pass on GitHub.
   - **Still open:** the "daily update" workflow has not run yet (needs "Read and write permissions" for Actions in the repository settings, then one manual run); Hugging Face Space; the Fotomaç download is still running.
+- 2026-12-21 (night): **Hosting changed to Streamlit Community Cloud** (Bora's decision; section 2 item 9 updated). Hugging Face now offers Docker and Gradio Spaces only on a paid plan. Streamlit Community Cloud reads `requirements.txt`, `packages.txt` (new: `libgomp1` for LightGBM) and `app/streamlit_app.py` from the repository and refreshes on every push, so no token is needed. Steps in `docs/deployment.md`. **Not deployed yet:** the service lets only a repository admin deploy, so the repository owner has to do it, or a fork is deployed. The brief was also reworded as a team document.

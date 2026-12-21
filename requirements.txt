@@ -1,4 +1,5 @@
-# For the Streamlit app only (e.g. Hugging Face Spaces). Development uses pyproject.toml with uv.
+# For the hosted Streamlit app only (Streamlit Community Cloud reads this file; packages.txt lists the
+# system library LightGBM needs). Development uses pyproject.toml with uv.
 streamlit
 altair
 numpy

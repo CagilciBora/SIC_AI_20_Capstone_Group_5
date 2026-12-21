@@ -1,7 +1,7 @@
 name: daily update
 
 # Collects what would otherwise be lost (today's weather forecasts), rebuilds the
-# tables and the forecast, commits the new files, and, if a Hugging Face token is
+# tables and the forecast and commits the new files. Optionally, if a Hugging Face token is
 # configured, publishes the app.
 #
 # Repository settings needed once:

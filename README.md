@@ -79,7 +79,7 @@ app/             Streamlit app and the small data files it reads
 data/            raw files as collected, parsed figures, processed tables (see data/README.md)
 reports/         generated figures and tables
 scripts/         daily collection, report builder, Space builder
-deploy/space/    Dockerfile and front page for the Hugging Face Space
+deploy/space/    Dockerfile to run the app in a container (optional)
 docs/            proposal, earlier assignments, report draft, deployment guide
 tests/           unit tests
 ```
