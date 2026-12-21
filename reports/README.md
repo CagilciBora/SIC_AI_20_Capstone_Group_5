@@ -12,7 +12,7 @@ uv run python -m reservoir.explain          # SHAP importance
 uv run python -m reservoir.hindcast         # validation and test hindcast, warning scores (about 4 minutes)
 uv run python -m reservoir.forecast         # today's forecast (needs today's saved weather forecasts)
 uv run python -m reservoir.plots            # all figures
-uv run python scripts/build_assignment2_report.py   # docs/assignment2_report_draft.docx
+uv run python scripts/build_assignment2_report.py   # docs/assignment2_report.docx
 ```
 
 ## Data preparation and feature engineering

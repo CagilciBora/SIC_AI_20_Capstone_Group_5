@@ -71,8 +71,24 @@ def screenshot() -> None:
             page.goto("http://localhost:8766")
             page.wait_for_selector("text=Total storage", timeout=90_000)
             page.wait_for_timeout(5000)
-            page.screenshot(path=str(config.ROOT / "reports" / "figures" / "app_today.png"),
-                            clip={"x": 40, "y": 100, "width": 1200, "height": 760})
+            figures = config.ROOT / "reports" / "figures"
+            clip = {"x": 40, "y": 100, "width": 1200, "height": 760}
+            page.screenshot(path=str(figures / "app_today.png"), clip=clip)
+            # Scenario page with consumption moved to -20%, and the Replay page (used in the report).
+            page.get_by_role("tab", name="Scenario").click()
+            page.wait_for_timeout(1500)
+            slider = page.get_by_role("slider").first
+            slider.focus()
+            for _ in range(40):
+                if slider.get_attribute("aria-valuenow") == "-20":
+                    break
+                page.keyboard.press("ArrowLeft")
+                page.wait_for_timeout(150)
+            page.wait_for_timeout(4000)
+            page.screenshot(path=str(figures / "app_scenario.png"), clip=clip)
+            page.get_by_role("tab", name="Replay").click()
+            page.wait_for_timeout(5000)
+            page.screenshot(path=str(figures / "app_replay.png"), clip=clip)
             browser.close()
     finally:
         app.terminate()

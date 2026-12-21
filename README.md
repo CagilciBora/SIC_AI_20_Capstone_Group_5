@@ -47,7 +47,7 @@ Mean error of the median forecast, in percentage points of storage:
   Only four falls below 30% exist in the checked years.
 
 The full account, with the things that did not work, is in
-[docs/assignment2_report_draft.docx](docs/assignment2_report_draft.docx) and in the status log of
+[docs/assignment2_report.docx](docs/assignment2_report.docx) and in the status log of
 [docs/project_brief.md](docs/project_brief.md) (section 9).
 
 ## Run it

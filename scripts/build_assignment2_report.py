@@ -4,7 +4,7 @@
 
 Every number in the text is read from the tables in reports/tables/ or from
 the processed data, so the report follows the latest run of the pipeline.
-Output: docs/assignment2_report_draft.docx
+Output: docs/assignment2_report.docx
 """
 
 from __future__ import annotations
@@ -131,10 +131,10 @@ lead_rival = warn(RIVAL, 0.5, "lead_days_per_crossing")[-1].split(" / ")
 doc.add_heading("Istanbul Reservoir Foresight", 0)
 para("Data Preparation / Feature Engineering and Model Exploration")
 para("Samsung Innovation Campus, AI course, Group 5: Bora Çağılcı, Baran Öztürk, Hilal Asya Akbaş, Efe Taşdelen")
-para(f"Draft generated from the project repository. Data up to {storage.index[-1]:%-d %B %Y}.")
+para(f"Assignment 2 report. Data up to {storage.index[-1]:%-d %B %Y}. Code and data: github.com/edasaruhan/SIC_AI_20_Capstone_Group_5")
 
 # =====================================================================================
-heading("Part A. Data Preparation and Feature Engineering")
+heading("Data Preparation/Feature Engineering")
 
 heading("1. Overview", 2)
 para(
@@ -224,7 +224,7 @@ para(
 )
 figure("03_weather_product_correction.png", "Annual precipitation in the original files and in ERA5.")
 
-heading("4. Exploratory Data Analysis", 2)
+heading("4. Exploratory Data Analysis (EDA)", 2)
 figure("01_storage_series.png", "Total storage with the 30% warning threshold. Gaps after 2024 are days without a published value.")
 figure("04_seasonal_cycle.png", "Seasonal cycle of total storage.")
 figure("05_daily_change_distribution.png", "Distribution of the daily change of storage.")
@@ -316,7 +316,7 @@ self.drivers = ((drivers - mean) / std).dropna()
 ''')
 
 # =====================================================================================
-heading("Part B. Model Exploration")
+heading("Model Exploration")
 
 heading("1. Model Selection", 2)
 para(
@@ -460,6 +460,17 @@ para(
     "kept. We report this because it shows the test period doing its job."
 )
 
+para(
+    "The model in use. The forecast is published as a web app at istanbul-reservoir-foresight.streamlit.app and is "
+    "recomputed after each data collection. The Today page shows the current level, the median path with its 80% "
+    "band and the chance of falling below 30%. The Scenario page recomputes all paths when consumption, transfers "
+    "or rainfall are changed. The Replay page shows the forecast made on a past day next to what was later "
+    "published, so every number in this section can be inspected day by day."
+)
+figure("app_today.png", "The app, Today page: current level, 90-day forecast and warning probability.", 15)
+figure("app_scenario.png", "The app, Scenario page with city consumption set to 20% below the reference.", 15)
+figure("app_replay.png", "The app, Replay page: the forecast made on 30 July 2025 and the levels published afterwards.", 15)
+
 heading("4. Code Implementation", 2)
 para("The complete code is in the project repository. The key steps:")
 code('''
@@ -519,6 +530,6 @@ for reference in [
 ]:
     doc.add_paragraph(reference)
 
-out = config.ROOT / "docs" / "assignment2_report_draft.docx"
+out = config.ROOT / "docs" / "assignment2_report.docx"
 doc.save(out)
 print("saved", out.relative_to(config.ROOT), f"| {figure_number} figures, {table_number} tables")

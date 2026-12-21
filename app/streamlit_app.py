@@ -198,7 +198,7 @@ def page_scenario() -> None:
     with right:
         a, b, c = st.columns(3)
         a.metric("Median level in 90 days", f"{changed_summary['median_pct'].iloc[-1]:.1f}%",
-                 f"{gain_points:+.1f} points against the default forecast")
+                 f"{gain_points:+.1f} points vs default forecast")
         noted_metric(b, "Days of consumption gained", f"{gain_days:+.0f} days",
                  "extra stored water after 90 days, in days of city use")
         noted_metric(c, "Chance below 30% in 90 days", f"{below_probability(changed, 90):.0%}",
@@ -233,7 +233,7 @@ def page_replay() -> None:
     for col, h in zip(cols[1:], config.WARNING_HORIZONS):
         happened = model_rows.loc[h, "event"] if h in model_rows.index else np.nan
         outcome = "too few published levels in that window to tell" if np.isnan(happened) else ("it did go below 30%" if happened == 1 else "it stayed above 30%")
-        noted_metric(col, f"Forecast chance of below 30% within {h} days",
+        noted_metric(col, f"Forecast: below 30% in {h} days",
                      f"{model_rows.loc[h, 'probability']:.0%}" if h in model_rows.index else "n/a", outcome)
     shown = record[origin - pd.Timedelta(days=60) : origin + pd.Timedelta(days=90)]
     st.altair_chart(fan_chart(shown, {"Forecast": (fan, BLUE)}), width="stretch")
