@@ -122,9 +122,9 @@ def page_today() -> None:
              f"{bundle.origin_pct - week_ago.iloc[-1]:+.1f} points in 7 days" if len(week_ago) else None)
     noted_metric(b, "Median forecast in 90 days", f"{summary['median_pct'].iloc[-1]:.0f}%",
                  f"80% band {summary['p10_pct'].iloc[-1]:.0f} to {summary['p90_pct'].iloc[-1]:.0f}%")
-    noted_metric(c, "Chance of falling below 30% within 90 days", f"{below_probability(paths, 90):.0%}",
+    noted_metric(c, "Chance below 30% in 90 days", f"{below_probability(paths, 90):.0%}",
                  f"within 30 days: {below_probability(paths, 30):.0%}")
-    noted_metric(d, "Stored water in days of city consumption", f"{volume / consumption:.0f} days",
+    noted_metric(d, "Stored water, in days of use", f"{volume / consumption:.0f} days",
                  "if no rain fell and no water was transferred")
 
     st.altair_chart(fan_chart(record[bundle.origin - pd.Timedelta(days=150) :], {"Forecast": (summary, BLUE)}),
@@ -201,7 +201,7 @@ def page_scenario() -> None:
                  f"{gain_points:+.1f} points against the default forecast")
         noted_metric(b, "Days of consumption gained", f"{gain_days:+.0f} days",
                  "extra stored water after 90 days, in days of city use")
-        noted_metric(c, "Chance of falling below 30% within 90 days", f"{below_probability(changed, 90):.0%}",
+        noted_metric(c, "Chance below 30% in 90 days", f"{below_probability(changed, 90):.0%}",
                  f"default forecast: {below_probability(base, 90):.0%}")
         record = published(storage)[bundle.origin - pd.Timedelta(days=60) :]
         st.altair_chart(fan_chart(record, {"Default forecast": (base_summary, BLUE), "Scenario": (changed_summary, ORANGE)}),

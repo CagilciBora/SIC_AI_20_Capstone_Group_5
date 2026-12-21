@@ -180,7 +180,7 @@ demo.forEach(([head, body], i) => {
   text(s, head, { objectName: `Demo ${head} head`, x: 8.75, y: y + 0.12, w: 3.7, h: 0.35, fontSize: 16, bold: true, color: C.text2 });
   text(s, body, { objectName: `Demo ${head} body`, x: 8.75, y: y + 0.48, w: 3.7, h: 0.92, fontSize: 14 });
 });
-s.addNotes("Open the app before the talk; a free Space needs a minute to wake up. Show Today, then the Scenario slider at minus 20 percent, then Replay for 30 July 2025. This slide is the backup if the connection fails. (75 seconds)");
+s.addNotes("Open the app before the talk (istanbul-reservoir-foresight.streamlit.app); the free host needs a minute to wake up. Show Today, then the Scenario slider at minus 20 percent, then Replay for 30 July 2025. This slide is the backup if the connection fails. (75 seconds)");
 
 // 7. Impact and limits
 pres.addSection({ title: S.impact });

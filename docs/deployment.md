@@ -50,8 +50,9 @@ only shows new forecasts after "Sync fork" on GitHub, so do that before a demo.
 A free app goes to sleep after some days without visitors and takes about a minute to wake up; open it
 before a demo.
 
-Not tested: the app has not been deployed there yet. It was run in a fresh environment that held only the
-packages of `requirements.txt`, and in a Docker image (section 3).
+Deployed on 21 December 2026 from the fork `CagilciBora/SIC_AI_20_Capstone_Group_5` at
+https://istanbul-reservoir-foresight.streamlit.app. The fork has to receive each new commit (a push to it, or "Sync fork" on
+GitHub) for the app to refresh.
 
 ## 3. Running the app in a container (optional)
 

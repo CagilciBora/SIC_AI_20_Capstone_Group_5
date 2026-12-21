@@ -10,6 +10,8 @@ Every day it answers three questions that today's published percentage cannot:
 - How likely is it to fall below 30% of capacity in that time?
 - How much would a change in consumption, transfers or rainfall move that?
 
+**Live app:** https://istanbul-reservoir-foresight.streamlit.app
+
 This is a student project, not an official İSKİ or İBB forecast.
 
 ## How it works
