@@ -130,7 +130,8 @@ def bayram_days(first_year: int, last_year: int) -> pd.DatetimeIndex:
     The package computes the Islamic dates from the calendar, so a holiday can
     be a day off the officially announced one.
     """
-    calendar = holidays.Turkey(years=range(first_year, last_year + 1))
+    # Names are requested in English: the default follows the machine's language.
+    calendar = holidays.Turkey(years=range(first_year, last_year + 1), language="en_US")
     days = [day for day, name in calendar.items() if "Eid" in name]
     return pd.DatetimeIndex(sorted(days))
 
