@@ -32,4 +32,5 @@ run reservoir.collect.previous_runs
 
 # Rebuild the tables and refresh today's forecast and the app data.
 run reservoir.clean.build
+run reservoir.clean.forecast_archive
 run reservoir.forecast

@@ -1,0 +1,60 @@
+name: daily update
+
+# Collects what would otherwise be lost (today's weather forecasts), rebuilds the
+# tables and the forecast, commits the new files, and, if a Hugging Face token is
+# configured, publishes the app.
+#
+# Repository settings needed once:
+#   Settings > Actions > General > Workflow permissions: "Read and write".
+#   For the app (optional): secret HF_TOKEN (a Hugging Face write token) and
+#   variable HF_SPACE (for example "your-name/istanbul-reservoir-foresight").
+
+on:
+  schedule:
+    - cron: "40 6 * * *"   # 09:40 in Istanbul
+    - cron: "40 16 * * *"  # 19:40 in Istanbul
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      # The İSKİ page is read with a browser. İSKİ may refuse visitors from
+      # outside Türkiye; the collector step is then logged as failed and the
+      # rest still runs (the third-party list carries the daily level).
+      - run: uv run playwright install --with-deps chromium
+        continue-on-error: true
+      - name: Collect, rebuild, forecast
+        run: |
+          UV="$(command -v uv)" bash scripts/daily_collect.sh
+          cat logs/collect_*.log
+      - name: Commit new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw data/interim app/data
+          git diff --cached --quiet || git commit -m "Daily update $(date -u +%F)"
+          git pull --rebase
+          git push
+      - name: Publish the app to Hugging Face Spaces
+        if: ${{ vars.HF_SPACE != '' && !cancelled() }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          bash scripts/build_space.sh space_build
+          uv run --with huggingface_hub python -c "import os; from huggingface_hub import upload_folder; upload_folder(repo_id=os.environ['HF_SPACE'], repo_type='space', folder_path='space_build', token=os.environ['HF_TOKEN'], commit_message='Daily update')"
+      - name: Fail if today's forecasts were not saved or the forecast was not made
+        run: |
+          ! grep -E "^FAILED: reservoir\.(collect\.forecasts|clean\.build|forecast)$" logs/collect_*.log

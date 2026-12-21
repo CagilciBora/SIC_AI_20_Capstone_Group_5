@@ -8,10 +8,11 @@ raw response first; parsers read from `raw/` and write to `interim/` and
 
 | Folder | Content | In git? |
 |---|---|---|
-| `raw/ibb/` | Files from the İBB Open Data Portal (data.ibb.gov.tr) | CSV files only |
+| `raw/ibb/` | Files from the İBB Open Data Portal (data.ibb.gov.tr) | Yes |
 | `raw/open_meteo/` | Open-Meteo daily weather for the two grid points | Yes (CSV) |
-| `raw/iski/`, `raw/edevlet/`, `raw/news/` | Raw responses for the period after 19 Feb 2024 | CSV files only |
-| `interim/` | Parsed, not yet merged tables | No |
+| `raw/iski/`, `raw/third_party/`, `raw/compiled/` | Raw responses and files for the period after 19 Feb 2024 | Yes |
+| `raw/news/` | Saved newspaper articles | No (the pages are not ours to redistribute) |
+| `interim/` | Figures read from the saved articles (`news_readings.csv`, `fotomac_readings.csv`, `news_rejected.csv`). Rewritten when articles are present, read when they are not, so a fresh clone can rebuild everything | Yes |
 | `processed/` | Final tables used by the models and the app | No |
 
 ## Manual drop
@@ -19,8 +20,7 @@ raw response first; parsers read from `raw/` and write to `interim/` and
 The İBB, İSKİ and e-Devlet sites may not answer from outside Türkiye. Anyone
 who can reach them downloads the files and places them, unchanged, in the
 matching `raw/` folder. `raw/ibb/PUT_IBB_FILES_HERE.md` lists the five İBB
-datasets. The XLSX files are not in git, so they must be dropped in once per
-machine.
+datasets; they are in git.
 
 ## Rebuilding
 
@@ -60,24 +60,17 @@ days per source, the remaining gaps and the values to review.
 
 ## Automatic collection
 
-`scripts/daily_collect.sh` runs the collectors that lose data when a day is skipped
-(today's weather forecasts, the İSKİ page, the third-party list), and on Mondays ERA5
-and the archive of past forecasts. On Bora's machine it is in the crontab:
+`scripts/daily_collect.sh` runs, in order: today's weather forecasts (lost for good if a day is missed), the
+İSKİ page, the third-party list, ERA5 and the archive of past forecasts; then it rebuilds the tables and the
+forecast. Each step is tried twice; the log is in `logs/`. Two ways to schedule it:
+
+- GitHub Actions: `.github/workflows/daily.yml` runs it twice a day and commits the new files
+  (see `docs/deployment.md`). This does not depend on anybody's laptop.
+- A machine in Türkiye (needed if İSKİ refuses GitHub's servers), in the crontab:
 
 ```
 30 9,19 * * * "<project folder>/scripts/daily_collect.sh"
 ```
-
-Each run writes `logs/collect_<date>.log`; a line starting with `FAILED` marks a collector that did not finish.
-
-## İBB files saved but not used by the pipeline
-
-| File in `raw/ibb/` | Content |
-|---|---|
-| `istanbula-verilen-temiz-su-miktarlar-tr-en.xlsx` | Water supplied to the city per month, 2009–2023 (thousand m³ to 2019, m³ from 2020; Dec 2019 incomplete) |
-| `m3-in-total-since-1991.xlsx` | Billed consumption per year since 1991 |
-| `ilce-baznda-su-tuketim-miktar-2000-2015.xlsx` | Billed consumption per district and year (2001–2004 clearly incomplete) |
-
 
 ## Lower-trust readings (`source = news_compiled`)
 

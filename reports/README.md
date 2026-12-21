@@ -4,6 +4,7 @@ Everything here is produced by code. To rebuild it all, in this order:
 
 ```
 uv run python -m reservoir.clean.build      # processed tables, verification and coverage reports
+uv run python -m reservoir.clean.forecast_archive   # archived forecasts as issued
 uv run python -m reservoir.models.baselines # baselines on 2022-2023
 uv run python -m reservoir.models.lgbm      # tree models with observed weather
 uv run python -m reservoir.models.tuning    # cross-validated hyperparameter search
